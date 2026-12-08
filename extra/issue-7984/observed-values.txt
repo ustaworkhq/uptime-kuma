@@ -1,0 +1,221 @@
+
+## A0 monitor created, before any push  [2026-01-01T00:00:00.000Z T0+0d+0s] pushes sent=0 not-saved=0
+  stored heartbeats: []; last: null
+  UptimeCalculator  24h={"uptime":0,"avgPing":null} 720h={"uptime":0,"avgPing":null} 30days={"uptime":0,"avgPing":null} 365d={"uptime":0,"avgPing":null}
+  MonitorStats cache  {"avgPing":null,"avgPing720":null,"avgPing1y":null,"uptime24":0,"uptime720":0,"uptime1y":0}
+  MonitorStats from DB {"avgPing":null,"avgPing720":null,"avgPing1y":null,"uptime24":0,"uptime720":0,"uptime1y":0}
+  /metrics: (no monitor_* series for this monitor)
+
+## A1 after first push  [2026-01-01T00:00:00.000Z T0+0d+0s] pushes sent=1 not-saved=0
+  stored heartbeats: [{"status":1,"n":1,"avg_up_ping":40}]; last: {"time":"2026-01-01 00:00:00.000","status":1,"ping":40,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":1,"avgPing":40} 720h={"uptime":1,"avgPing":40} 30days={"uptime":1,"avgPing":40} 365d={"uptime":1,"avgPing":40}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":1,"uptime720":1,"uptime1y":1}
+  MonitorStats from DB {"avgPing":40,"avgPing720":40,"avgPing1y":40,"uptime24":1,"uptime720":1,"uptime1y":1}
+  /metrics: 
+    monitor_response_time{} 40
+    monitor_status{} 1
+
+## A2 after 11 pushes in 10 min, no missed heartbeat  [2026-01-01T00:10:00.000Z T0+0d+600s] pushes sent=11 not-saved=4
+  stored heartbeats: [{"status":1,"n":7,"avg_up_ping":48.57}]; last: {"time":"2026-01-01 00:09:00.000","status":1,"ping":40,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":1,"avgPing":48.57} 720h={"uptime":1,"avgPing":48.57} 30days={"uptime":1,"avgPing":48.57} 365d={"uptime":1,"avgPing":48.57}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":1,"uptime720":1,"uptime1y":1}
+  MonitorStats from DB {"avgPing":48.57,"avgPing720":48.57,"avgPing1y":48.57,"uptime24":1,"uptime720":1,"uptime1y":1}
+  /metrics: 
+    monitor_response_time{} 40
+    monitor_status{} 1
+
+## B1 first missed heartbeat (DOWN beat from beat loop)  [2026-01-01T00:12:00.000Z T0+0d+720s] pushes sent=11 not-saved=4
+  stored heartbeats: [{"status":0,"n":1,"avg_up_ping":null},{"status":1,"n":7,"avg_up_ping":48.57}]; last: {"time":"2026-01-01 00:12:00.000","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.875,"avgPing":48.57} 720h={"uptime":0.875,"avgPing":48.57} 30days={"uptime":0.875,"avgPing":48.57} 365d={"uptime":0.875,"avgPing":48.57}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.875,"uptime720":0.875,"uptime1y":0.875}
+  MonitorStats from DB {"avgPing":48.57,"avgPing720":48.57,"avgPing1y":48.57,"uptime24":0.875,"uptime720":0.875,"uptime1y":0.875}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.875
+    monitor_uptime_ratio{window="30d"} 0.875
+    monitor_uptime_ratio{window="365d"} 0.875
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0
+
+## B2 second DOWN beat  [2026-01-01T00:13:30.000Z T0+0d+810s] pushes sent=11 not-saved=4
+  stored heartbeats: [{"status":0,"n":2,"avg_up_ping":null},{"status":1,"n":7,"avg_up_ping":48.57}]; last: {"time":"2026-01-01 00:13:30.000","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.777778,"avgPing":48.57} 720h={"uptime":0.777778,"avgPing":48.57} 30days={"uptime":0.777778,"avgPing":48.57} 365d={"uptime":0.777778,"avgPing":48.57}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.7777777777777778,"uptime720":0.7777777777777778,"uptime1y":0.7777777777777778}
+  MonitorStats from DB {"avgPing":48.57,"avgPing720":48.57,"avgPing1y":48.57,"uptime24":0.7777777777777778,"uptime720":0.7777777777777778,"uptime1y":0.7777777777777778}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.7777777777777778
+    monitor_uptime_ratio{window="30d"} 0.7777777777777778
+    monitor_uptime_ratio{window="365d"} 0.7777777777777778
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0
+
+## C1 first push after recovery  [2026-01-01T00:14:00.000Z T0+0d+840s] pushes sent=12 not-saved=4
+  stored heartbeats: [{"status":0,"n":2,"avg_up_ping":null},{"status":1,"n":8,"avg_up_ping":48.13}]; last: {"time":"2026-01-01 00:14:00.000","status":1,"ping":45,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.8,"avgPing":48.13} 720h={"uptime":0.8,"avgPing":48.13} 30days={"uptime":0.8,"avgPing":48.13} 365d={"uptime":0.8,"avgPing":48.13}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8,"uptime720":0.8,"uptime1y":0.8}
+  MonitorStats from DB {"avgPing":48.13,"avgPing720":48.13,"avgPing1y":48.13,"uptime24":0.8,"uptime720":0.8,"uptime1y":0.8}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.7777777777777778
+    monitor_uptime_ratio{window="30d"} 0.7777777777777778
+    monitor_uptime_ratio{window="365d"} 0.7777777777777778
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 45
+    monitor_status{} 1
+
+## C2 10 min of pushes after recovery  [2026-01-01T00:24:00.000Z T0+0d+1440s] pushes sent=22 not-saved=7
+  stored heartbeats: [{"status":0,"n":2,"avg_up_ping":null},{"status":1,"n":15,"avg_up_ping":51.33}]; last: {"time":"2026-01-01 00:24:00.000","status":1,"ping":55,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.882353,"avgPing":51.33} 720h={"uptime":0.882353,"avgPing":51.33} 30days={"uptime":0.882353,"avgPing":51.33} 365d={"uptime":0.882353,"avgPing":51.33}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8823529411764706,"uptime720":0.8823529411764706,"uptime1y":0.8823529411764706}
+  MonitorStats from DB {"avgPing":51.33,"avgPing720":51.33,"avgPing1y":51.33,"uptime24":0.8823529411764706,"uptime720":0.8823529411764706,"uptime1y":0.8823529411764706}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.7777777777777778
+    monitor_uptime_ratio{window="30d"} 0.7777777777777778
+    monitor_uptime_ratio{window="365d"} 0.7777777777777778
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 55
+    monitor_status{} 1
+
+## D0 after restart, stats cache refreshed, before any push  [2026-01-01T00:24:00.000Z T0+0d+1440s] pushes sent=0 not-saved=0
+  stored heartbeats: [{"status":0,"n":2,"avg_up_ping":null},{"status":1,"n":15,"avg_up_ping":51.33}]; last: {"time":"2026-01-01 00:24:00.000","status":1,"ping":55,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.882353,"avgPing":51.33} 720h={"uptime":0.882353,"avgPing":51.33} 30days={"uptime":0.882353,"avgPing":51.33} 365d={"uptime":0.882353,"avgPing":51.33}
+  MonitorStats cache  {"avgPing":51.33,"avgPing720":51.33,"avgPing1y":51.33,"uptime24":0.8823529411764706,"uptime720":0.8823529411764706,"uptime1y":0.8823529411764706}
+  MonitorStats from DB {"avgPing":51.33,"avgPing720":51.33,"avgPing1y":51.33,"uptime24":0.8823529411764706,"uptime720":0.8823529411764706,"uptime1y":0.8823529411764706}
+  /metrics: (no monitor_* series for this monitor)
+
+## D1 5 min of pushes after restart  [2026-01-01T00:29:00.000Z T0+0d+1740s] pushes sent=5 not-saved=2
+  stored heartbeats: [{"status":0,"n":2,"avg_up_ping":null},{"status":1,"n":18,"avg_up_ping":54.44}]; last: {"time":"2026-01-01 00:29:00.000","status":1,"ping":70,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.9,"avgPing":54.44} 720h={"uptime":0.9,"avgPing":54.44} 30days={"uptime":0.9,"avgPing":54.44} 365d={"uptime":0.9,"avgPing":54.44}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.9,"uptime720":0.9,"uptime1y":0.9}
+  MonitorStats from DB {"avgPing":54.44,"avgPing720":54.44,"avgPing1y":54.44,"uptime24":0.9,"uptime720":0.9,"uptime1y":0.9}
+  /metrics: 
+    monitor_response_time{} 70
+    monitor_status{} 1
+
+## D2 missed heartbeat after restart (DOWN beat)  [2026-01-01T00:32:00.000Z T0+0d+1920s] pushes sent=5 not-saved=2
+  stored heartbeats: [{"status":0,"n":3,"avg_up_ping":null},{"status":1,"n":18,"avg_up_ping":54.44}]; last: {"time":"2026-01-01 00:32:00.000","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.857143,"avgPing":54.44} 720h={"uptime":0.857143,"avgPing":54.44} 30days={"uptime":0.857143,"avgPing":54.44} 365d={"uptime":0.857143,"avgPing":54.44}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8571428571428571,"uptime720":0.8571428571428571,"uptime1y":0.8571428571428571}
+  MonitorStats from DB {"avgPing":54.44,"avgPing720":54.44,"avgPing1y":54.44,"uptime24":0.8571428571428571,"uptime720":0.8571428571428571,"uptime1y":0.8571428571428571}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.8571428571428571
+    monitor_uptime_ratio{window="30d"} 0.8571428571428571
+    monitor_uptime_ratio{window="365d"} 0.8571428571428571
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0
+
+## D3 recovery push after restart  [2026-01-01T00:32:00.000Z T0+0d+1920s] pushes sent=6 not-saved=2
+  stored heartbeats: [{"status":0,"n":3,"avg_up_ping":null},{"status":1,"n":19,"avg_up_ping":55.26}]; last: {"time":"2026-01-01 00:32:00.000","status":1,"ping":70,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.863636,"avgPing":55.26} 720h={"uptime":0.863636,"avgPing":55.26} 30days={"uptime":0.863636,"avgPing":55.26} 365d={"uptime":0.863636,"avgPing":55.26}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8636363636363636,"uptime720":0.8636363636363636,"uptime1y":0.8636363636363636}
+  MonitorStats from DB {"avgPing":55.26,"avgPing720":55.26,"avgPing1y":55.26,"uptime24":0.8636363636363636,"uptime720":0.8636363636363636,"uptime1y":0.8636363636363636}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.8571428571428571
+    monitor_uptime_ratio{window="30d"} 0.8571428571428571
+    monitor_uptime_ratio{window="365d"} 0.8571428571428571
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 70
+    monitor_status{} 1
+
+## E1 1d boundary: T0 + 1d + 30s (first minutes left the 24h window) - after a push  [2026-01-02T00:00:30.000Z T0+1d+30s] pushes sent=7 not-saved=2
+  stored heartbeats: [{"status":0,"n":3,"avg_up_ping":null},{"status":1,"n":20,"avg_up_ping":56.5}]; last: {"time":"2026-01-02 00:00:30.000","status":1,"ping":80,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":0.863636,"avgPing":57.37} 720h={"uptime":0.869565,"avgPing":56.5} 30days={"uptime":0.869565,"avgPing":56.5} 365d={"uptime":0.869565,"avgPing":56.5}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8636363636363636,"uptime720":0.8695652173913043,"uptime1y":0.8695652173913043}
+  MonitorStats from DB {"avgPing":57.37,"avgPing720":56.5,"avgPing1y":56.5,"uptime24":0.8636363636363636,"uptime720":0.8695652173913043,"uptime1y":0.8695652173913043}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.8571428571428571
+    monitor_uptime_ratio{window="30d"} 0.8571428571428571
+    monitor_uptime_ratio{window="365d"} 0.8571428571428571
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 80
+    monitor_status{} 1
+
+## E1 1d boundary: T0 + 1d + 30s (first minutes left the 24h window) - after the next missed heartbeat  [2026-01-02T00:03:30.001Z T0+1d+210s] pushes sent=7 not-saved=2
+  stored heartbeats: [{"status":0,"n":4,"avg_up_ping":null},{"status":1,"n":20,"avg_up_ping":56.5}]; last: {"time":"2026-01-02 00:03:30.001","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.809524,"avgPing":58.24} 720h={"uptime":0.833333,"avgPing":56.5} 30days={"uptime":0.833333,"avgPing":56.5} 365d={"uptime":0.833333,"avgPing":56.5}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.8095238095238095,"uptime720":0.8333333333333334,"uptime1y":0.8333333333333334}
+  MonitorStats from DB {"avgPing":58.24,"avgPing720":56.5,"avgPing1y":56.5,"uptime24":0.8095238095238095,"uptime720":0.8333333333333334,"uptime1y":0.8333333333333334}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.8095238095238095
+    monitor_uptime_ratio{window="30d"} 0.8333333333333334
+    monitor_uptime_ratio{window="365d"} 0.8333333333333334
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0
+
+## E2 30d boundary: T0 + 30d + 1h + 30s (first hours left the 720 h window) - after a push  [2026-01-31T01:00:30.000Z T0+30d+3630s] pushes sent=8 not-saved=2
+  stored heartbeats: [{"status":0,"n":4,"avg_up_ping":null},{"status":1,"n":21,"avg_up_ping":57.62}]; last: {"time":"2026-01-31 01:00:30.000","status":1,"ping":80,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":1,"avgPing":80} 720h={"uptime":0.666667,"avgPing":80} 30days={"uptime":0.666667,"avgPing":80} 365d={"uptime":0.84,"avgPing":57.62}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":1,"uptime720":0.84,"uptime1y":0.84}
+  MonitorStats from DB {"avgPing":80,"avgPing720":80,"avgPing1y":57.62,"uptime24":1,"uptime720":0.6666666666666666,"uptime1y":0.84}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.8095238095238095
+    monitor_uptime_ratio{window="30d"} 0.8333333333333334
+    monitor_uptime_ratio{window="365d"} 0.8333333333333334
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 80
+    monitor_status{} 1
+
+## E2 30d boundary: T0 + 30d + 1h + 30s (first hours left the 720 h window) - after the next missed heartbeat  [2026-01-31T01:03:30.001Z T0+30d+3810s] pushes sent=8 not-saved=2
+  stored heartbeats: [{"status":0,"n":5,"avg_up_ping":null},{"status":1,"n":21,"avg_up_ping":57.62}]; last: {"time":"2026-01-31 01:03:30.001","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.5,"avgPing":80} 720h={"uptime":0.5,"avgPing":80} 30days={"uptime":0.5,"avgPing":80} 365d={"uptime":0.807692,"avgPing":57.62}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.5,"uptime720":0.8076923076923077,"uptime1y":0.8076923076923077}
+  MonitorStats from DB {"avgPing":80,"avgPing720":80,"avgPing1y":57.62,"uptime24":0.5,"uptime720":0.5,"uptime1y":0.8076923076923077}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.5
+    monitor_uptime_ratio{window="30d"} 0.8076923076923077
+    monitor_uptime_ratio{window="365d"} 0.8076923076923077
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0
+
+## E3 365d boundary: T0 + 365d + 1d + 30s (first day left the 365 d window) - after a push  [2027-01-02T00:00:30.000Z T0+366d+30s] pushes sent=9 not-saved=2
+  stored heartbeats: [{"status":0,"n":5,"avg_up_ping":null},{"status":1,"n":22,"avg_up_ping":58.64}]; last: {"time":"2027-01-02 00:00:30.000","status":1,"ping":80,"msg":"OK"}
+  UptimeCalculator  24h={"uptime":1,"avgPing":80} 720h={"uptime":1,"avgPing":80} 30days={"uptime":1,"avgPing":80} 365d={"uptime":0.666667,"avgPing":80}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":1,"uptime720":1,"uptime1y":0.6666666666666666}
+  MonitorStats from DB {"avgPing":80,"avgPing720":80,"avgPing1y":80,"uptime24":1,"uptime720":1,"uptime1y":0.6666666666666666}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.5
+    monitor_uptime_ratio{window="30d"} 0.8076923076923077
+    monitor_uptime_ratio{window="365d"} 0.8076923076923077
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} 80
+    monitor_status{} 1
+
+## E3 365d boundary: T0 + 365d + 1d + 30s (first day left the 365 d window) - after the next missed heartbeat  [2027-01-02T00:03:30.001Z T0+366d+210s] pushes sent=9 not-saved=2
+  stored heartbeats: [{"status":0,"n":6,"avg_up_ping":null},{"status":1,"n":22,"avg_up_ping":58.64}]; last: {"time":"2027-01-02 00:03:30.001","status":0,"ping":null,"msg":"No heartbeat in the time window"}
+  UptimeCalculator  24h={"uptime":0.5,"avgPing":80} 720h={"uptime":0.5,"avgPing":80} 30days={"uptime":0.5,"avgPing":80} 365d={"uptime":0.5,"avgPing":80}
+  MonitorStats cache  {"avgPing":"NaN","avgPing720":"NaN","avgPing1y":"NaN","uptime24":0.5,"uptime720":0.5,"uptime1y":0.5}
+  MonitorStats from DB {"avgPing":80,"avgPing720":80,"avgPing1y":80,"uptime24":0.5,"uptime720":0.5,"uptime1y":0.5}
+  /metrics: 
+    monitor_uptime_ratio{window="1d"} 0.5
+    monitor_uptime_ratio{window="30d"} 0.5
+    monitor_uptime_ratio{window="365d"} 0.5
+    monitor_response_time_seconds{window="1d"} Nan
+    monitor_response_time_seconds{window="30d"} Nan
+    monitor_response_time_seconds{window="365d"} Nan
+    monitor_response_time{} -1
+    monitor_status{} 0

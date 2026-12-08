@@ -1,6 +1,7 @@
 console.log("Downloading dist");
 const https = require("https");
 const tar = require("tar");
+const { Readable } = require("stream");
 
 const packageJSON = require("../package.json");
 const fs = require("fs");
@@ -36,29 +37,27 @@ function download(url) {
                 fs.renameSync("./dist", "./dist-backup");
             }
 
-            const tarStream = tar.x({
+            tar.x({
                 cwd: "./",
-            });
-
-            tarStream.on("close", () => {
-                if (fs.existsSync("./dist-backup")) {
-                    fs.rmSync("./dist-backup", {
-                        recursive: true,
-                        force: true,
-                    });
+                input: Readable.toWeb(response),
+            }).then(
+                () => {
+                    if (fs.existsSync("./dist-backup")) {
+                        fs.rmSync("./dist-backup", {
+                            recursive: true,
+                            force: true,
+                        });
+                    }
+                    console.log("Done");
+                    process.exit(0);
+                },
+                () => {
+                    if (fs.existsSync("./dist-backup")) {
+                        fs.renameSync("./dist-backup", "./dist");
+                    }
+                    console.error("Error from tarStream");
                 }
-                console.log("Done");
-                process.exit(0);
-            });
-
-            tarStream.on("error", () => {
-                if (fs.existsSync("./dist-backup")) {
-                    fs.renameSync("./dist-backup", "./dist");
-                }
-                console.error("Error from tarStream");
-            });
-
-            response.pipe(tarStream);
+            );
         } else if (response.statusCode === 302) {
             download(response.headers.location);
         } else {
