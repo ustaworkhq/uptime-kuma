@@ -645,5 +645,10 @@
     "ignoredTLSError": "Lỗi TLS/SSL đã được bỏ qua",
     "Ignore Sec-WebSocket-Accept header": "Đã bỏ qua {0} header",
     "saveResponseForNotifications": "Lưu phản hồi thành công của HTTP để Thông báo",
-    "saveErrorResponseForNotifications": "Lưu phản hồi thất bại của HTTP để Thông báo"
+    "saveErrorResponseForNotifications": "Lưu phản hồi thất bại của HTTP để Thông báo",
+    "Json Query (shared response)": "Truy vấn Json (phản hồi dùng chung)",
+    "Source Monitor": "Giám sát nguồn",
+    "sharedSourceMonitorDescription": "Một giám sát HTTP(s) mà giám sát này kiểm tra phản hồi của nó. Giám sát này không tự gửi yêu cầu: mỗi lần nguồn kiểm tra, giám sát này đánh giá truy vấn của mình trên cùng phản hồi đó. Phản hồi phải là JSON.",
+    "sharedIntervalDescription": "Giám sát này kiểm tra khi nguồn của nó kiểm tra, vì vậy tần suất của nguồn được áp dụng. Số lần thử lại được tính theo lần kiểm tra của nguồn. Nếu nguồn ngừng kiểm tra, giám sát này sẽ chuyển sang Down.",
+    "deleteSharedSourceWarning": "{count} giám sát kiểu Truy vấn Json (phản hồi dùng chung) đọc phản hồi của giám sát này và sẽ chuyển sang Down. | {count} giám sát kiểu Truy vấn Json (phản hồi dùng chung) đọc phản hồi của giám sát này và sẽ chuyển sang Down."
 }

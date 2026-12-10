@@ -1756,5 +1756,10 @@
     "kwtsmsSenderIdDescription": "Um Sender ID (identificador de remetente) registrado em sua conta kwtSMS. O KWT-SMS é um remetente de teste compartilhado; utilize seu próprio Sender ID em ambiente de produção.",
     "kwtsmsRecipientDescription": "Um ou mais números em formato internacional, separados por vírgula (por exemplo, 965XXXXXXXX). Espaços e o sinal \"+\" ou \"00\" no início são removidos.",
     "kwtsmsTestMode": "Modo de teste",
-    "kwtsmsTestModeDescription": "O kwtSMS aceita a mensagem, mas não a entrega. Use-o para verificar a configuração e, em seguida, desative-o."
+    "kwtsmsTestModeDescription": "O kwtSMS aceita a mensagem, mas não a entrega. Use-o para verificar a configuração e, em seguida, desative-o.",
+    "Json Query (shared response)": "Consulta JSON (resposta compartilhada)",
+    "Source Monitor": "Monitoramento de origem",
+    "sharedSourceMonitorDescription": "Um monitoramento HTTP(s) cuja resposta este monitoramento verifica. Ele não faz nenhuma requisição própria: cada vez que a origem verifica, este monitoramento avalia sua consulta sobre a mesma resposta. A resposta deve ser JSON.",
+    "sharedIntervalDescription": "Este monitoramento verifica quando sua origem verifica, então o intervalo da origem se aplica. As novas tentativas contam verificações da origem. Se a origem parar de verificar, este monitoramento ficará desligado.",
+    "deleteSharedSourceWarning": "{count} monitoramento do tipo Consulta JSON (resposta compartilhada) lê a resposta deste monitoramento e ficará desligado. | {count} monitoramentos do tipo Consulta JSON (resposta compartilhada) leem a resposta deste monitoramento e ficarão desligados."
 }

@@ -748,5 +748,10 @@
     "telegramSendSilentlyDescription": "Bidali mezuak isilik. Erabiltzaileak soinurik gabeko jakinarazpena jasoko du.",
     "setupDatabaseMariaDB": "Konektatu kanpo MariaDB datu base batekin. Datu base konexioaren informazioa ezarri behar da.",
     "Json Query Expression": "Json Query espresioa",
-    "ignoredTLSError": "TLS/SSL erroreei ezikusiarena eginda"
+    "ignoredTLSError": "TLS/SSL erroreei ezikusiarena eginda",
+    "Json Query (shared response)": "Json kontsulta (erantzun partekatua)",
+    "Source Monitor": "Iturburu monitorizazioa",
+    "sharedSourceMonitorDescription": "Monitorizazio honek bere erantzuna egiaztatzen duen HTTP(s) monitorizazioa. Ez du bere eskaerarik bidaltzen: iturburuak egiaztatzen duen bakoitzean, monitorizazio honek bere kontsulta erantzun berean ebaluatzen du. Erantzunak JSON izan behar du.",
+    "sharedIntervalDescription": "Monitorizazio honek bere iturburuak egiaztatzen duenean egiaztatzen du, beraz iturburuaren tartea aplikatzen da. Errepikapenek iturburuaren egiaztapenak zenbatzen dituzte. Iturburuak egiaztatzeari uzten badio, monitorizazio hau erorita egongo da.",
+    "deleteSharedSourceWarning": "Json kontsulta (erantzun partekatua) motako {count} monitorizaziok monitorizazio honen erantzuna irakurtzen du eta erorita geratuko da. | Json kontsulta (erantzun partekatua) motako {count} monitorizaziok monitorizazio honen erantzuna irakurtzen dute eta erorita geratuko dira."
 }

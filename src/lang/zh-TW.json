@@ -1262,5 +1262,10 @@
     "API Token": "API Token",
     "See Jira Cloud Docs": "請參閱 Jira Cloud 文檔",
     "certHostnameMismatch": "憑證主機名稱與監控 URL 不符。",
-    "sipsakPingWarning": "要使用 SIP Options Ping 監視器，您需要在不安裝 Docker 的情況下安裝 Uptime Kuma，並在伺服器上安裝 Sipsak 用戶端。"
+    "sipsakPingWarning": "要使用 SIP Options Ping 監視器，您需要在不安裝 Docker 的情況下安裝 Uptime Kuma，並在伺服器上安裝 Sipsak 用戶端。",
+    "Json Query (shared response)": "JSON 查詢（共用回應）",
+    "Source Monitor": "來源監測器",
+    "sharedSourceMonitorDescription": "本監測器檢查其回應的 HTTP(s) 監測器。本監測器不會自行傳送請求：每次來源進行檢查時，本監測器都會在同一回應上評估其查詢。回應必須是 JSON。",
+    "sharedIntervalDescription": "本監測器在其來源檢查時進行檢查，因此套用來源的心跳間隔。重試次數以來源的檢查次數計算。如果來源停止檢查，本監測器將變為離線。",
+    "deleteSharedSourceWarning": "{count} 個 JSON 查詢（共用回應）監測器讀取此監測器的回應，並將變為離線。 | {count} 個 JSON 查詢（共用回應）監測器讀取此監測器的回應，並將變為離線。"
 }

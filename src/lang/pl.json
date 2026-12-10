@@ -1533,5 +1533,10 @@
     "indigoVariableIdHelptext": "Ta wiadomość jest przypisana do tej zmiennej.",
     "Action Group ID": "ID Grupy akcji",
     "indigoActionGroupIdHelptext": "Zostanie wykonane po zaktualizowaniu zmiennej. Ustaw zmienną, grupę akcji lub oba. Skopiuj ID z Indigo klikając prawym przyciskiem myszy → Kopiuj ID.",
-    "Go to Extensions → Apps Script": "Idź do Rozszerzenia → Skrypty aplikacji"
+    "Go to Extensions → Apps Script": "Idź do Rozszerzenia → Skrypty aplikacji",
+    "Json Query (shared response)": "Zapytanie Json (współdzielona odpowiedź)",
+    "Source Monitor": "Monitor źródłowy",
+    "sharedSourceMonitorDescription": "Monitor HTTP(s), którego odpowiedź sprawdza ten monitor. Nie wysyła własnego żądania: za każdym razem, gdy źródło wykonuje sprawdzenie, ten monitor ocenia swoje zapytanie na tej samej odpowiedzi. Odpowiedź musi być w formacie JSON.",
+    "sharedIntervalDescription": "Ten monitor sprawdza wtedy, gdy sprawdza jego źródło, więc obowiązuje interwał źródła. Ponowne próby liczą sprawdzenia źródła. Jeśli źródło przestanie sprawdzać, ten monitor przejdzie w stan offline.",
+    "deleteSharedSourceWarning": "{count} monitor typu Zapytanie Json (współdzielona odpowiedź) odczytuje odpowiedź tego monitora i przejdzie w stan offline. | Liczba monitorów typu Zapytanie Json (współdzielona odpowiedź), które odczytują odpowiedź tego monitora: {count}. Przejdą w stan offline."
 }

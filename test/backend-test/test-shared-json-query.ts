@@ -44,6 +44,8 @@ const fixture = {
     port: 0,
     url: "",
     server: null as http.Server | null,
+    // While set, health responses wait until it resolves
+    hold: null as Promise<void> | null,
 };
 
 /**
@@ -228,6 +230,15 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
             }
 
             fixture.requests++;
+            if (fixture.hold) {
+                const hold = fixture.hold;
+                const mode = fixture.mode;
+                hold.then(() => {
+                    res.writeHead(200, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify(mode === "json-string" ? "ok" : healthBody(mode)));
+                });
+                return;
+            }
             const mode = fixture.mode;
             if (mode === "invalid") {
                 res.writeHead(200, { "Content-Type": "text/plain" });
@@ -521,6 +532,71 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
         assert.strictEqual(latest[bodyType].status, UP, latest[bodyType].msg);
         assert.strictEqual(latest[bodyType].msg, "JSON query passes (comparing string == string)");
         assert.strictEqual(latest[whole].status, DOWN);
+    });
+
+    test("beat() evaluates a JSON string body for a dependent that resumes while the source request is in flight", async () => {
+        SharedResponse.settings.watchdogGraceMs = 10000;
+        const sourceId = await createMonitor({ name: "in-flight-source", type: "http", url: fixture.url });
+        const whole = await createDependent("in-flight-whole", sourceId, "$");
+        const bodyType = await createDependent("in-flight-type", sourceId, "$type($)", { expectedValue: "string" });
+        const dependents = [whole, bodyType];
+
+        // Both dependents see a body that is not JSON, then are paused
+        let monitors: any[] = [];
+        for (const id of dependents) {
+            monitors.push(await startMonitor(id));
+        }
+        fixture.mode = "plain-ok";
+        let latest = await runOneCycle(sourceId, dependents);
+        for (const id of dependents) {
+            assert.strictEqual(latest[id].status, DOWN, `dependent #${id}`);
+        }
+        for (const monitor of monitors) {
+            await monitor.stop();
+        }
+        assert.strictEqual(SharedResponse.hasDependents(sourceId), false, "the source has no subscribers");
+
+        // The source starts a request with nobody subscribed; the dependents resume before it answers
+        const before: Record<number, number> = {};
+        for (const id of [sourceId, ...dependents]) {
+            before[id] = (await beats(id)).length;
+        }
+        let release = () => {};
+        fixture.hold = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        fixture.mode = "json-string";
+        const requestsBefore = fixture.requests;
+        const source = await R.findOne("monitor", " id = ? ", [sourceId]);
+        try {
+            await source.start(io);
+            await source.stop();
+            await waitFor(() => fixture.requests === requestsBefore + 1, 5000, "source request in flight");
+
+            monitors = [];
+            for (const id of dependents) {
+                monitors.push(await startMonitor(id));
+            }
+            assert.strictEqual(SharedResponse.hasDependents(sourceId), true, "subscribed while in flight");
+        } finally {
+            fixture.hold = null;
+            release();
+        }
+
+        for (const id of [sourceId, ...dependents]) {
+            await waitFor(async () => (await beats(id)).length === before[id] + 1, 10000, `one beat of #${id}`);
+            latest[id] = (await beats(id)).at(-1);
+        }
+        for (const monitor of monitors) {
+            await monitor.stop();
+        }
+
+        assert.strictEqual(fixture.requests, requestsBefore + 1, "no request of the dependents' own");
+        assert.strictEqual(latest[whole].status, UP, latest[whole].msg);
+        assert.strictEqual(latest[whole].msg, "JSON query passes (comparing ok == ok)");
+        assert.strictEqual(latest[whole].important, 1, "recovery is important");
+        assert.strictEqual(latest[bodyType].status, UP, latest[bodyType].msg);
+        assert.strictEqual(latest[bodyType].msg, "JSON query passes (comparing string == string)");
     });
 
     describe("dependent retries count source cycles", () => {

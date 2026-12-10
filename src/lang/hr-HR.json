@@ -1716,5 +1716,10 @@
     "sshPrivateKeyHelpText": "Zalijepite sadržaj datoteke s privatnim ključem (npr. id_rsa ili id_ed25519).",
     "sshPassphraseHelpText": "Neobvezno. Potrebno samo ako je privatni ključ šifriran pristupnom frazom.",
     "optional": "neobvezno",
-    "openwaSession": "Sjednica"
+    "openwaSession": "Sjednica",
+    "Json Query (shared response)": "JSON upit (dijeljeni odgovor)",
+    "Source Monitor": "Izvorni monitor",
+    "sharedSourceMonitorDescription": "HTTP(s) monitor čiji odgovor ovaj monitor provjerava. Ne šalje vlastiti zahtjev: svaki put kad izvor provjeri, ovaj monitor izvršava svoj upit nad istim odgovorom. Odgovor mora biti JSON.",
+    "sharedIntervalDescription": "Ovaj monitor provjerava kad provjerava njegov izvor, pa vrijedi interval izvora. Ponovni pokušaji broje provjere izvora. Ako izvor prestane provjeravati, ovaj monitor postaje nedostupan.",
+    "deleteSharedSourceWarning": "{count} monitor vrste JSON upit (dijeljeni odgovor) čita odgovor ovog monitora i postat će nedostupan. | Broj monitora vrste JSON upit (dijeljeni odgovor) koji čitaju odgovor ovog monitora: {count}. Postat će nedostupni."
 }

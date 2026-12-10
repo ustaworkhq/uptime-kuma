@@ -1461,5 +1461,10 @@
     "noMonitorsPausedMsg": "No hay monitores pausados (ninguno estaba activo)",
     "bulkDeleteErrorMsg": "Fallo al eliminar {n} monitor | Fallo al eliminar {n} monitores",
     "Client Key": "Clave del Cliente",
-    "Channel": "Canal"
+    "Channel": "Canal",
+    "Json Query (shared response)": "Consulta Json (respuesta compartida)",
+    "Source Monitor": "Monitor de origen",
+    "sharedSourceMonitorDescription": "Un monitor HTTP(s) cuya respuesta comprueba este monitor. No realiza ninguna petición propia: cada vez que el origen comprueba, este monitor evalúa su consulta sobre la misma respuesta. La respuesta debe ser JSON.",
+    "sharedIntervalDescription": "Este monitor comprueba cuando lo hace su origen, por lo que se aplica el intervalo del origen. Los reintentos cuentan comprobaciones del origen. Si el origen deja de comprobar, este monitor pasará a caído.",
+    "deleteSharedSourceWarning": "{count} monitor de tipo Consulta Json (respuesta compartida) lee la respuesta de este monitor y pasará a caído. | {count} monitores de tipo Consulta Json (respuesta compartida) leen la respuesta de este monitor y pasarán a caídos."
 }

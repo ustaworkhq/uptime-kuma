@@ -1706,5 +1706,10 @@
     "kwtsmsSenderIdDescription": "Un identificador del remitent registrat al teu compte de kwtSMS. KWT-SMS és un remitent de prova compartit; en producció, fes servir el teu propi identificador del remitent.",
     "kwtsmsRecipientDescription": "Un o més números en format internacional, separats per comes (per exemple, 965XXXXXXXX). S'eliminen els espais i els prefixos inicials + o 00.",
     "kwtsmsTestMode": "Mode de prova",
-    "kwtsmsTestModeDescription": "kwtSMS accepta el missatge, però no l'entrega. Utilitzeu-lo per comprovar la configuració i, després, desactiva-lo."
+    "kwtsmsTestModeDescription": "kwtSMS accepta el missatge, però no l'entrega. Utilitzeu-lo per comprovar la configuració i, després, desactiva-lo.",
+    "Json Query (shared response)": "Cerca Json (resposta compartida)",
+    "Source Monitor": "Monitor d'origen",
+    "sharedSourceMonitorDescription": "Un monitor HTTP(s) la resposta del qual comprova aquest monitor. No fa cap petició pròpia: cada vegada que l'origen comprova, aquest monitor avalua la seva consulta sobre la mateixa resposta. La resposta ha de ser JSON.",
+    "sharedIntervalDescription": "Aquest monitor comprova quan ho fa el seu origen, així que s'aplica l'interval de l'origen. Els reintents compten les comprovacions de l'origen. Si l'origen deixa de comprovar, aquest monitor passa a caigut.",
+    "deleteSharedSourceWarning": "{count} monitor de tipus Cerca Json (resposta compartida) llegeix la resposta d'aquest monitor i passarà a caigut. | {count} monitors de tipus Cerca Json (resposta compartida) llegeixen la resposta d'aquest monitor i passaran a caiguts."
 }

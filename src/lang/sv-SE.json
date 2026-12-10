@@ -1741,5 +1741,10 @@
     "kwtsmsSenderIdDescription": "Ett avsändar-ID som är registrerat på ditt kwtSMS-konto. KWT-SMS är en delad testavsändare; använd ditt eget avsändar-ID i produktionsmiljö.",
     "kwtsmsRecipientDescription": "Ett eller flera nummer i internationellt format, separerade med kommatecken (till exempel 965XXXXXXXX). Mellanslag samt inledande + eller 00 tas bort.",
     "kwtsmsTestMode": "Testläge",
-    "kwtsmsTestModeDescription": "kwtSMS tar emot meddelandet men levererar det inte. Använd funktionen för att kontrollera konfigurationen och stäng sedan av den."
+    "kwtsmsTestModeDescription": "kwtSMS tar emot meddelandet men levererar det inte. Använd funktionen för att kontrollera konfigurationen och stäng sedan av den.",
+    "Json Query (shared response)": "Json-fråga (delat svar)",
+    "Source Monitor": "Källövervakare",
+    "sharedSourceMonitorDescription": "En HTTP(s)-övervakare vars svar den här övervakaren kontrollerar. Den skickar ingen egen förfrågan: varje gång källan kontrollerar utvärderar den här övervakaren sin fråga mot samma svar. Svaret måste vara JSON.",
+    "sharedIntervalDescription": "Den här övervakaren kontrollerar när dess källa gör det, så källans intervall gäller. Försök räknas i källans kontroller. Om källan slutar kontrollera går den här övervakaren ner.",
+    "deleteSharedSourceWarning": "{count} övervakare av typen Json-fråga (delat svar) läser den här övervakarens svar och kommer att gå ner. | {count} övervakare av typen Json-fråga (delat svar) läser den här övervakarens svar och kommer att gå ner."
 }

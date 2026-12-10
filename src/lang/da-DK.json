@@ -820,5 +820,10 @@
     "versionIs": "Version: {version}",
     "enableSSL": "Slå SSL/TLS til",
     "mariadbUseSSLHelptext": "Slå krypteret forbindelse til mod databasen. Påkrævet for de fleste cloud databaser.",
-    "mariadbCaCertificateLabel": "CA certifikat"
+    "mariadbCaCertificateLabel": "CA certifikat",
+    "Json Query (shared response)": "JSON-forespørgsel (delt svar)",
+    "Source Monitor": "Kildeovervåger",
+    "sharedSourceMonitorDescription": "En HTTP(s)-overvåger, hvis svar denne overvåger kontrollerer. Den sender ingen egen forespørgsel: hver gang kilden kontrollerer, evaluerer denne overvåger sin forespørgsel på det samme svar. Svaret skal være JSON.",
+    "sharedIntervalDescription": "Denne overvåger kontrollerer, når dens kilde gør, så kildens interval gælder. Gentagelser tæller kildens kontroller. Hvis kilden holder op med at kontrollere, bliver denne overvåger inaktiv.",
+    "deleteSharedSourceWarning": "{count} overvåger af typen JSON-forespørgsel (delt svar) læser denne overvågers svar og bliver inaktiv. | {count} overvågere af typen JSON-forespørgsel (delt svar) læser denne overvågers svar og bliver inaktive."
 }

@@ -106,5 +106,10 @@
     "dbName": "資料庫名稱",
     "Home": "首頁",
     "Cannot connect to the socket server": "連唔到 Socket 伺服器",
-    "Reconnecting...": "重新連線中..."
+    "Reconnecting...": "重新連線中...",
+    "Json Query (shared response)": "JSON 查詢（共用回應）",
+    "Source Monitor": "來源監測器",
+    "sharedSourceMonitorDescription": "呢個監測器會檢查佢回應嘅 HTTP(s) 監測器。呢個監測器唔會自己發出請求：每次來源檢查嘅時候，呢個監測器就會用同一個回應計算佢嘅查詢。回應一定要係 JSON。",
+    "sharedIntervalDescription": "呢個監測器喺來源檢查嘅時候先檢查，所以會用來源嘅檢查間距。重試次數係按來源嘅檢查計。如果來源停止檢查，呢個監測器會變成離線。",
+    "deleteSharedSourceWarning": "{count} 個 JSON 查詢（共用回應）監測器會讀取呢個監測器嘅回應，並會變成離線。 | {count} 個 JSON 查詢（共用回應）監測器會讀取呢個監測器嘅回應，並會變成離線。"
 }

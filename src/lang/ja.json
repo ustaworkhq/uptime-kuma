@@ -1300,5 +1300,10 @@
     "Client Key": "Clientキー",
     "Action Group ID": "アクショングループID",
     "Indigo URL": "インディゴURL",
-    "Variable ID": "変数ID"
+    "Variable ID": "変数ID",
+    "Json Query (shared response)": "Jsonクエリ（共有レスポンス）",
+    "Source Monitor": "ソースモニター",
+    "sharedSourceMonitorDescription": "このモニターがレスポンスを確認する HTTP(s) モニターです。このモニター自体はリクエストを送信しません。ソースがチェックするたびに、このモニターは同じレスポンスに対してクエリを評価します。レスポンスは JSON である必要があります。",
+    "sharedIntervalDescription": "このモニターはソースがチェックするときにチェックするため、ソースの監視間隔が適用されます。再試行回数はソースのチェック回数で数えます。ソースがチェックを停止すると、このモニターは異常になります。",
+    "deleteSharedSourceWarning": "{count} 件の Jsonクエリ（共有レスポンス）モニターがこのモニターのレスポンスを読み取っており、異常になります。 | {count} 件の Jsonクエリ（共有レスポンス）モニターがこのモニターのレスポンスを読み取っており、異常になります。"
 }

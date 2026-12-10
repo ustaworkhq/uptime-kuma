@@ -1459,5 +1459,10 @@
     "monitorTypeGameServer": "Server Game",
     "monitorTypeDatabase": "Tipe Database Monitor",
     "monitorTypeSpecial": "Spesial",
-    "oracledbConnectionString": "Database Oracle: {connectionString}"
+    "oracledbConnectionString": "Database Oracle: {connectionString}",
+    "Json Query (shared response)": "Kueri JSON (respons bersama)",
+    "Source Monitor": "Monitor Sumber",
+    "sharedSourceMonitorDescription": "Monitor HTTP(s) yang responsnya diperiksa oleh monitor ini. Monitor ini tidak mengirim permintaan sendiri: setiap kali sumber memeriksa, monitor ini mengevaluasi kuerinya pada respons yang sama. Respons harus berupa JSON.",
+    "sharedIntervalDescription": "Monitor ini memeriksa saat sumbernya memeriksa, sehingga interval sumber yang berlaku. Percobaan ulang menghitung pemeriksaan sumber. Jika sumber berhenti memeriksa, monitor ini akan mati.",
+    "deleteSharedSourceWarning": "{count} monitor Kueri JSON (respons bersama) membaca respons monitor ini dan akan mati. | {count} monitor Kueri JSON (respons bersama) membaca respons monitor ini dan akan mati."
 }

@@ -734,17 +734,16 @@ class Monitor extends BeanModel {
                     });
 
                     // Keep the raw body for dependents: Axios turns the JSON string literal "ok" into ok,
-                    // which could not be told apart from a body that is not JSON at all
+                    // which could not be told apart from a body that is not JSON at all.
+                    // Captured on every request, as a dependent may subscribe while this one is in flight
                     let rawBody;
-                    if (SharedResponse.hasDependents(this.id)) {
-                        options.transformResponse = [
-                            (data) => {
-                                rawBody = data;
-                                return data;
-                            },
-                            ...[].concat(axios.defaults.transformResponse),
-                        ];
-                    }
+                    options.transformResponse = [
+                        (data) => {
+                            rawBody = data;
+                            return data;
+                        },
+                        ...[].concat(axios.defaults.transformResponse),
+                    ];
 
                     log.debug("monitor", `[${this.name}] Axios Options: ${JSON.stringify(options)}`);
                     log.debug("monitor", `[${this.name}] Axios Request`);
@@ -1445,7 +1444,7 @@ class Monitor extends BeanModel {
                 data = JSON.stringify(data);
             }
         } else if (typeof data === "string" || Buffer.isBuffer(data)) {
-            // No raw body (the request started before this dependent subscribed):
+            // No raw text body (the source request does not capture one):
             // Axios already parsed a JSON body, so a string or buffer left here is not JSON
             try {
                 data = JSON.parse(data.toString());

@@ -1743,5 +1743,10 @@
     "kwtsmsSenderIdDescription": "Aitheantas Seoltóra atá cláraithe i do chuntas kwtSMS. Is seoltóir tástála comhroinnte é KWT-SMS; bain úsáid as d’Aitheantas Seoltóra féin sa timpeallacht táirgthe.",
     "kwtsmsRecipientDescription": "Uimhir amháin nó níos mó i bhformáid idirnáisiúnta, scartha le camóg (mar shampla 965XXXXXXXX). Baintear spásanna agus an comhartha + nó an réimír 00 ag an tús.",
     "kwtsmsTestMode": "Mód tástála",
-    "kwtsmsTestModeDescription": "Glacann kwtSMS leis an teachtaireacht ach ní sheachadann sé í. Bain úsáid as chun an socrú a sheiceáil, agus ansin múch é."
+    "kwtsmsTestModeDescription": "Glacann kwtSMS leis an teachtaireacht ach ní sheachadann sé í. Bain úsáid as chun an socrú a sheiceáil, agus ansin múch é.",
+    "Json Query (shared response)": "Ceist Json (freagra comhroinnte)",
+    "Source Monitor": "Monatóir foinse",
+    "sharedSourceMonitorDescription": "Monatóir HTTP(s) a seiceálann an monatóir seo a fhreagra. Ní sheolann sé aon iarratas dá chuid féin: gach uair a sheiceálann an fhoinse, measann an monatóir seo a cheist ar an bhfreagra céanna. Caithfidh an freagra a bheith ina JSON.",
+    "sharedIntervalDescription": "Seiceálann an monatóir seo nuair a sheiceálann a fhoinse, mar sin is é eatramh na foinse a bhaineann leis. Comhaireann na hatrialacha seiceálacha na foinse. Má stopann an fhoinse ag seiceáil, rachaidh an monatóir seo síos.",
+    "deleteSharedSourceWarning": "Léann {count} monatóir den chineál Ceist Json (freagra comhroinnte) freagra an mhonatóra seo agus rachaidh sé síos. | Léann {count} monatóir den chineál Ceist Json (freagra comhroinnte) freagra an mhonatóra seo agus rachaidh siad síos."
 }

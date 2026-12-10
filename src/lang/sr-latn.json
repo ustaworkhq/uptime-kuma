@@ -178,5 +178,10 @@
     "example": "Primer",
     "webhookAdditionalHeadersTitle": "Dodatna zaglavlja",
     "records": "izveštaji",
-    "Maintenance": "Održavanje"
+    "Maintenance": "Održavanje",
+    "Json Query (shared response)": "Json upit (deljeni odgovor)",
+    "Source Monitor": "Izvorni posmatrač",
+    "sharedSourceMonitorDescription": "HTTP(s) posmatrač čiji odgovor ovaj posmatrač proverava. Ne šalje sopstveni zahtev: svaki put kada izvor proveri, ovaj posmatrač izvršava svoj upit nad istim odgovorom. Odgovor mora biti JSON.",
+    "sharedIntervalDescription": "Ovaj posmatrač proverava kada proverava njegov izvor, pa važi interval izvora. Pokušaji se broje u proverama izvora. Ako izvor prestane da proverava, ovaj posmatrač postaje neaktivan.",
+    "deleteSharedSourceWarning": "{count} posmatrač tipa Json upit (deljeni odgovor) čita odgovor ovog posmatrača i postaće neaktivan. | Broj posmatrača tipa Json upit (deljeni odgovor) koji čitaju odgovor ovog posmatrača: {count}. Postaće neaktivni."
 }

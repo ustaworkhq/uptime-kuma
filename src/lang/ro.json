@@ -1088,5 +1088,10 @@
     "mariadbCaCertificateLabel": "Certificat CA",
     "No incidents recorded": "Nu au fost înregistrate incidente",
     "Load More": "Încărcați mai mult",
-    "versionIs": "Versiune: {version}"
+    "versionIs": "Versiune: {version}",
+    "Json Query (shared response)": "Interogare Json (răspuns partajat)",
+    "Source Monitor": "Monitor sursă",
+    "sharedSourceMonitorDescription": "Un monitor HTTP(s) al cărui răspuns este verificat de acest monitor. Nu trimite nicio cerere proprie: de fiecare dată când sursa verifică, acest monitor își evaluează interogarea pe același răspuns. Răspunsul trebuie să fie JSON.",
+    "sharedIntervalDescription": "Acest monitor verifică atunci când verifică sursa sa, deci se aplică intervalul sursei. Reîncercările numără verificările sursei. Dacă sursa nu mai verifică, acest monitor devine nefuncțional.",
+    "deleteSharedSourceWarning": "{count} monitor de tip Interogare Json (răspuns partajat) citește răspunsul acestui monitor și va deveni nefuncțional. | Monitoare de tip Interogare Json (răspuns partajat) care citesc răspunsul acestui monitor: {count}. Vor deveni nefuncționale."
 }

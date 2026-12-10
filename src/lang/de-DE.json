@@ -1616,5 +1616,10 @@
     "maxApiUrlDescription": "Basis-API-URL für MAX Messenger. Standard: https://platform-api.max.ru",
     "Client Key": "Client Key",
     "wayToGetMaxToken": "Sie können einen MAX-Bot-Token und weitere Details von {0} erhalten.",
-    "Indigo URL": "Indigo URL"
+    "Indigo URL": "Indigo URL",
+    "Json Query (shared response)": "JSON-Abfrage (geteilte Antwort)",
+    "Source Monitor": "Quell-Monitor",
+    "sharedSourceMonitorDescription": "Ein HTTP(s)-Monitor, dessen Antwort dieser Monitor prüft. Er sendet keine eigene Anfrage: Jedes Mal, wenn die Quelle prüft, wertet dieser Monitor seine Abfrage auf derselben Antwort aus. Die Antwort muss JSON sein.",
+    "sharedIntervalDescription": "Dieser Monitor prüft, wenn seine Quelle prüft, daher gilt das Intervall der Quelle. Wiederholungen zählen Prüfungen der Quelle. Wenn die Quelle nicht mehr prüft, geht dieser Monitor offline.",
+    "deleteSharedSourceWarning": "{count} Monitor vom Typ JSON-Abfrage (geteilte Antwort) liest die Antwort dieses Monitors und geht offline. | {count} Monitore vom Typ JSON-Abfrage (geteilte Antwort) lesen die Antwort dieses Monitors und gehen offline."
 }

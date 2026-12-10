@@ -1617,5 +1617,10 @@
     "Indigo URL": "Indigo URL",
     "Variable ID": "Variabele ID",
     "Prometheus API": "Prometheus API",
-    "apiDocumentation": "API documentatie"
+    "apiDocumentation": "API documentatie",
+    "Json Query (shared response)": "Json zoekopdracht (gedeelde respons)",
+    "Source Monitor": "Bronmonitor",
+    "sharedSourceMonitorDescription": "Een HTTP(s)-monitor waarvan deze monitor de respons controleert. Hij verstuurt zelf geen verzoek: telkens wanneer de bron controleert, evalueert deze monitor zijn zoekopdracht op dezelfde respons. De respons moet JSON zijn.",
+    "sharedIntervalDescription": "Deze monitor controleert wanneer zijn bron controleert, dus het interval van de bron geldt. Pogingen tellen controles van de bron. Als de bron stopt met controleren, gaat deze monitor offline.",
+    "deleteSharedSourceWarning": "{count} monitor van het type Json zoekopdracht (gedeelde respons) leest de respons van deze monitor en gaat offline. | {count} monitoren van het type Json zoekopdracht (gedeelde respons) lezen de respons van deze monitor en gaan offline."
 }

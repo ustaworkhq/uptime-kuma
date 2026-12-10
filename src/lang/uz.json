@@ -93,5 +93,10 @@
     "Not available, please setup.": "Mavjud emas, sozlang.",
     "Light": "Yorug'",
     "Dark": "Qorung'u",
-    "Auto": "Avto"
+    "Auto": "Avto",
+    "Json Query (shared response)": "Json So'rovi (umumiy javob)",
+    "Source Monitor": "Manba monitor",
+    "sharedSourceMonitorDescription": "Ushbu monitor javobini tekshiradigan HTTP(s) monitor. U o'zi so'rov yubormaydi: manba har safar tekshirganda, ushbu monitor o'z so'rovini xuddi shu javob ustida baholaydi. Javob JSON bo'lishi kerak.",
+    "sharedIntervalDescription": "Ushbu monitor manbasi tekshirganda tekshiradi, shuning uchun manbaning davomiyligi qo'llaniladi. Qayta urinishlar manba tekshiruvlarini sanaydi. Agar manba tekshirishni to'xtatsa, ushbu monitor ishdan chiqqan holatga o'tadi.",
+    "deleteSharedSourceWarning": "Json So'rovi (umumiy javob) turidagi {count} ta monitor ushbu monitorning javobini o'qiydi va ishdan chiqqan holatga o'tadi. | Json So'rovi (umumiy javob) turidagi {count} ta monitor ushbu monitorning javobini o'qiydi va ishdan chiqqan holatga o'tadi."
 }

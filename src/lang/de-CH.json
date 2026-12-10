@@ -1287,5 +1287,10 @@
     "domainExpiryDescription": "Benachrichtigung auslösen, wenn Domainnamen abläuft. In:",
     "wsCodeDescription": "Für mehr Informationen über die verfügbaren Statuscodes siehe {rfc6455}",
     "Subprotocol(s)": "Unterprotokoll(e)",
-    "hostnameCannotBeIP": "Der DNS-Hostname darf keine IP-Adresse sein. Resolver-Feld verwenden?"
+    "hostnameCannotBeIP": "Der DNS-Hostname darf keine IP-Adresse sein. Resolver-Feld verwenden?",
+    "Json Query (shared response)": "Json-Abfrage (geteilte Antwort)",
+    "Source Monitor": "Quell-Monitor",
+    "sharedSourceMonitorDescription": "Ein HTTP(s)-Monitor, dessen Antwort dieser Monitor prüft. Er sendet keine eigene Anfrage: Jedes Mal, wenn die Quelle prüft, wertet dieser Monitor seine Abfrage auf derselben Antwort aus. Die Antwort muss JSON sein.",
+    "sharedIntervalDescription": "Dieser Monitor prüft, wenn seine Quelle prüft, daher gilt das Intervall der Quelle. Wiederholungen zählen Prüfungen der Quelle. Wenn die Quelle nicht mehr prüft, wird dieser Monitor inaktiv.",
+    "deleteSharedSourceWarning": "{count} Monitor vom Typ Json-Abfrage (geteilte Antwort) liest die Antwort dieses Monitors und wird inaktiv. | {count} Monitore vom Typ Json-Abfrage (geteilte Antwort) lesen die Antwort dieses Monitors und werden inaktiv."
 }

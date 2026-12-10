@@ -1489,5 +1489,10 @@
     "Notifications Enabled": "Meldungen san o",
     "username": "Nutzername",
     "Clear current filters": "Filter rausdo",
-    "pause": "Pause"
+    "pause": "Pause",
+    "Json Query (shared response)": "JSON Abfrag (gmoasame Antwort)",
+    "Source Monitor": "Quell-Monitor",
+    "sharedSourceMonitorDescription": "A HTTP(s)-Monitor, dem sei Antwort dea Monitor prüft. Dea Monitor schickt koa eigne Anfrog: Jeds Moi, wenn d'Quelle prüft, wertet er sei Abfrag auf de gleiche Antwort aus. D'Antwort muass JSON sei.",
+    "sharedIntervalDescription": "Dea Monitor prüft, wenn sei Quelle prüft, drum gilt 's Interval vo da Quelle. Wiederholunga zähln de Prüfunga vo da Quelle. Wenn d'Quelle nimma prüft, is dea Monitor eiganga.",
+    "deleteSharedSourceWarning": "{count} Monitor vom Typ JSON Abfrag (gmoasame Antwort) liest de Antwort vo dem Monitor und is dann eiganga. | {count} Monitore vom Typ JSON Abfrag (gmoasame Antwort) lesn de Antwort vo dem Monitor und san dann eiganga."
 }

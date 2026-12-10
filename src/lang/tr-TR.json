@@ -1517,5 +1517,10 @@
     "openwaSession": "Oturum",
     "openwaChatId": "Sohbet Kimliği (Telefon Numarası / İletişim Kimliği / Grup Kimliği)",
     "wayToGetOpenwaApiUrl": "OpenWA örneğinizin URL'si.",
-    "wayToGetOpenwaApiKey": "OpenWA örneğiniz için kullanılan API anahtarı."
+    "wayToGetOpenwaApiKey": "OpenWA örneğiniz için kullanılan API anahtarı.",
+    "Json Query (shared response)": "Json Sorgusu (paylaşılan yanıt)",
+    "Source Monitor": "Kaynak Monitör",
+    "sharedSourceMonitorDescription": "Bu monitörün yanıtını kontrol ettiği bir HTTP(s) monitörü. Kendi isteğini göndermez: kaynak her kontrol ettiğinde, bu monitör sorgusunu aynı yanıt üzerinde değerlendirir. Yanıt JSON olmalıdır.",
+    "sharedIntervalDescription": "Bu monitör, kaynağı kontrol ettiğinde kontrol eder, bu nedenle kaynağın aralığı geçerlidir. Yeniden denemeler kaynak kontrollerini sayar. Kaynak kontrol etmeyi bırakırsa bu monitör hizmet dışı olur.",
+    "deleteSharedSourceWarning": "{count} Json Sorgusu (paylaşılan yanıt) monitörü bu monitörün yanıtını okuyor ve hizmet dışı olacak. | {count} Json Sorgusu (paylaşılan yanıt) monitörü bu monitörün yanıtını okuyor ve hizmet dışı olacak."
 }

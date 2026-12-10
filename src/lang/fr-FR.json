@@ -1789,5 +1789,10 @@
     "kwtsmsRecipientDescription": "Un ou plusieurs nombres au format international, séparés par une virgule (par exemple 965XXXXXX). Les espaces et le signe + ou 00 sont retirés.",
     "kwtsmsTestMode": "Mode de test",
     "kwtsmsTestModeDescription": "kwtSMS accepte le message mais ne le transmet pas. Utilisez-le pour vérifier la configuration, puis désactivez-le.",
-    "Legacy API Keys": "Clés API héritées"
+    "Legacy API Keys": "Clés API héritées",
+    "Json Query (shared response)": "Requête Json (réponse partagée)",
+    "Source Monitor": "Sonde source",
+    "sharedSourceMonitorDescription": "Une sonde HTTP(s) dont cette sonde vérifie la réponse. Elle n'envoie aucune requête propre : chaque fois que la source vérifie, cette sonde évalue sa requête sur la même réponse. La réponse doit être au format JSON.",
+    "sharedIntervalDescription": "Cette sonde vérifie lorsque sa source vérifie, l'intervalle de la source s'applique donc. Les tentatives comptent les vérifications de la source. Si la source cesse de vérifier, cette sonde passe hors ligne.",
+    "deleteSharedSourceWarning": "{count} sonde Requête Json (réponse partagée) lit la réponse de cette sonde et passera hors ligne. | {count} sondes Requête Json (réponse partagée) lisent la réponse de cette sonde et passeront hors ligne."
 }

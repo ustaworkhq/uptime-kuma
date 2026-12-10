@@ -628,5 +628,10 @@
     "Days Remaining:": "Preostali dnevi:",
     "Issuer:": "Izdajatelj:",
     "Fingerprint:": "Prstni odtis:",
-    "No Proxy": "Ni proxy-ja"
+    "No Proxy": "Ni proxy-ja",
+    "Json Query (shared response)": "Json poizvedba (deljen odziv)",
+    "Source Monitor": "Izvorni monitor",
+    "sharedSourceMonitorDescription": "HTTP(s) monitor, katerega odziv preverja ta monitor. Sam ne pošilja zahtev: vsakič, ko izvor preveri, ta monitor ovrednoti svojo poizvedbo na istem odzivu. Odziv mora biti JSON.",
+    "sharedIntervalDescription": "Ta monitor preverja takrat, ko preverja njegov izvor, zato velja interval izvora. Ponovni poskusi štejejo preverjanja izvora. Če izvor preneha preverjati, ta monitor ne bo deloval.",
+    "deleteSharedSourceWarning": "{count} monitor vrste Json poizvedba (deljen odziv) bere odziv tega monitorja in ne bo deloval. | Število monitorjev vrste Json poizvedba (deljen odziv), ki berejo odziv tega monitorja: {count}. Ne bodo delovali."
 }

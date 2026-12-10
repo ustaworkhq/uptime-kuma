@@ -817,5 +817,10 @@
     "saveErrorResponseForNotifications": "Αποθήκευση απάντησης σφάλματος HTTP για ειδοποιήσεις",
     "minutes": "{n} λεπτά| {n} λεπτά",
     "ignoreSecWebsocketAcceptHeaderDescription": "Επιτρέπει στον διακομιστή να μην απαντήσει με την κεφαλίδα Sec-WebSocket-Accept, εάν η αναβάθμιση σε WebSocket ολοκληρωθεί με επιτυχία.",
-    "oracledbConnectionString": "Βάση Δεδομένων Oracle: {connectionString}"
+    "oracledbConnectionString": "Βάση Δεδομένων Oracle: {connectionString}",
+    "Json Query (shared response)": "Ερώτημα Json (κοινή απόκριση)",
+    "Source Monitor": "Επόπτης πηγής",
+    "sharedSourceMonitorDescription": "Ένας επόπτης HTTP(s) του οποίου την απόκριση ελέγχει αυτός ο επόπτης. Δεν στέλνει δικό του αίτημα: κάθε φορά που η πηγή ελέγχει, αυτός ο επόπτης αξιολογεί το ερώτημά του στην ίδια απόκριση. Η απόκριση πρέπει να είναι JSON.",
+    "sharedIntervalDescription": "Αυτός ο επόπτης ελέγχει όταν ελέγχει η πηγή του, οπότε ισχύει το διάστημα της πηγής. Οι επαναλήψεις μετρούν ελέγχους της πηγής. Αν η πηγή σταματήσει να ελέγχει, αυτός ο επόπτης θα είναι κάτω.",
+    "deleteSharedSourceWarning": "{count} επόπτης τύπου Ερώτημα Json (κοινή απόκριση) διαβάζει την απόκριση αυτού του επόπτη και θα είναι κάτω. | {count} επόπτες τύπου Ερώτημα Json (κοινή απόκριση) διαβάζουν την απόκριση αυτού του επόπτη και θα είναι κάτω."
 }

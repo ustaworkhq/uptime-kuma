@@ -1678,5 +1678,10 @@
     "milkySafetyTips": "Saugumo tikslais būtina nustatyti prieigos raktą",
     "smsgatewayUrlHelptext": "Jūsų SMS šliuzo bazinis URL be API kelio.",
     "smsgatewayTo": "Telefono numeris (-iai)",
-    "smsgatewayToHelptext": "Kableliais atskirtas gavėjų telefono numerių sąrašas tarptautiniu formatu (pvz., +15551234567)"
+    "smsgatewayToHelptext": "Kableliais atskirtas gavėjų telefono numerių sąrašas tarptautiniu formatu (pvz., +15551234567)",
+    "Json Query (shared response)": "Json užklausa (bendras atsakymas)",
+    "Source Monitor": "Šaltinio stebėjimas",
+    "sharedSourceMonitorDescription": "HTTP(s) stebėjimas, kurio atsakymą tikrina šis stebėjimas. Jis nesiunčia savo užklausos: kiekvieną kartą, kai šaltinis tikrina, šis stebėjimas įvertina savo užklausą tame pačiame atsakyme. Atsakymas turi būti JSON.",
+    "sharedIntervalDescription": "Šis stebėjimas tikrina, kai tikrina jo šaltinis, todėl taikomas šaltinio intervalas. Pakartotiniai bandymai skaičiuojami šaltinio patikromis. Jei šaltinis nustoja tikrinti, šis stebėjimas neveiks.",
+    "deleteSharedSourceWarning": "{count} Json užklausos (bendras atsakymas) tipo stebėjimas skaito šio stebėjimo atsakymą ir neveiks. | Json užklausos (bendras atsakymas) tipo stebėjimų, skaitančių šio stebėjimo atsakymą: {count}. Jie neveiks."
 }

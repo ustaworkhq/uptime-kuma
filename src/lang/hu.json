@@ -1163,5 +1163,10 @@
     "FlashDuty Push URL": "Push URL",
     "Clear All Events": "Összes esemény törlése",
     "clearAllEventsMsg": "Biztosan törölni szeretné az összes eseményt?",
-    "SpugPush Template Code": "Sablon kód"
+    "SpugPush Template Code": "Sablon kód",
+    "Json Query (shared response)": "Json lekérdezés (megosztott válasz)",
+    "Source Monitor": "Forrás monitor",
+    "sharedSourceMonitorDescription": "Egy HTTP(s) monitor, amelynek válaszát ez a monitor ellenőrzi. Saját kérést nem küld: minden alkalommal, amikor a forrás ellenőriz, ez a monitor ugyanazon a válaszon értékeli ki a lekérdezését. A válasznak JSON-nak kell lennie.",
+    "sharedIntervalDescription": "Ez a monitor akkor ellenőriz, amikor a forrása, ezért a forrás időköze érvényes. Az újrapróbálkozások a forrás ellenőrzéseit számolják. Ha a forrás leáll az ellenőrzéssel, ez a monitor leállt állapotba kerül.",
+    "deleteSharedSourceWarning": "{count} Json lekérdezés (megosztott válasz) típusú monitor olvassa ennek a monitornak a válaszát, és leállt állapotba kerül. | {count} Json lekérdezés (megosztott válasz) típusú monitor olvassa ennek a monitornak a válaszát, és leállt állapotba kerül."
 }

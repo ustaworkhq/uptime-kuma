@@ -565,5 +565,10 @@
     "Refresh Interval Description": "اسٹیٹس کا صفحہ ہر {0} سیکنڈ میں مکمل سائٹ ریفریش کرے گا",
     "ignoreTLSErrorGeneral": "کنکشن کے لیے TLS/SSL کی خرابی کو نظر انداز کریں",
     "locally configured mail transfer agent": "مقامی طور پر ترتیب شدہ میل ٹرانسفر ایجنٹ",
-    "Either enter the hostname of the server you want to connect to or localhost if you intend to use a locally configured mail transfer agent": "یا تو اس سرور کا میزبان نام درج کریں جس سے آپ جڑنا چاہتے ہیں یا اگر آپ {local_mta} استعمال کرنا چاہتے ہیں تو {localhost}"
+    "Either enter the hostname of the server you want to connect to or localhost if you intend to use a locally configured mail transfer agent": "یا تو اس سرور کا میزبان نام درج کریں جس سے آپ جڑنا چاہتے ہیں یا اگر آپ {local_mta} استعمال کرنا چاہتے ہیں تو {localhost}",
+    "Json Query (shared response)": "Json استفسار (مشترکہ جواب)",
+    "Source Monitor": "ماخذ مانیٹر",
+    "sharedSourceMonitorDescription": "ایک HTTP(s) مانیٹر جس کا جواب یہ مانیٹر چیک کرتا ہے۔ یہ اپنی کوئی درخواست نہیں بھیجتا: ہر بار جب ماخذ چیک کرتا ہے، یہ مانیٹر اسی جواب پر اپنا استفسار جانچتا ہے۔ جواب JSON ہونا چاہیے۔",
+    "sharedIntervalDescription": "یہ مانیٹر تب چیک کرتا ہے جب اس کا ماخذ چیک کرتا ہے، اس لیے ماخذ کا وقفہ لاگو ہوتا ہے۔ دوبارہ کوششیں ماخذ کے چیکس شمار کرتی ہیں۔ اگر ماخذ چیک کرنا بند کر دے تو یہ مانیٹر نیچے چلا جائے گا۔",
+    "deleteSharedSourceWarning": "Json استفسار (مشترکہ جواب) قسم کا {count} مانیٹر اس مانیٹر کا جواب پڑھتا ہے اور نیچے چلا جائے گا۔ | Json استفسار (مشترکہ جواب) قسم کے {count} مانیٹر اس مانیٹر کا جواب پڑھتے ہیں اور نیچے چلے جائیں گے۔"
 }

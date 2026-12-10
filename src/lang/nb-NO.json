@@ -1549,5 +1549,10 @@
     "360messengerWayToWriteRecipient": "Skriv inn ett eller flere telefonnumre i internasjonalt format uten plusstegn foran (f.eks. {0}). Skill flere tall med komma.",
     "360messengerWayToGetUrlAndToken": "Du kan få 360messenger API-nøkkelen din fra {0}.",
     "360messengerErrorNoGroups": "Ingen WhatsApp grupper ble funnet for denne kontoen.",
-    "360messengerErrorApi": "Kan ikke laste inn WhatsApp gruppelisten (Feil {statusCode}: {message})."
+    "360messengerErrorApi": "Kan ikke laste inn WhatsApp gruppelisten (Feil {statusCode}: {message}).",
+    "Json Query (shared response)": "Json Spørring (delt respons)",
+    "Source Monitor": "Kildemonitor",
+    "sharedSourceMonitorDescription": "En HTTP(s)-monitor som denne monitoren kontrollerer responsen til. Den sender ingen egen forespørsel: hver gang kilden kontrollerer, evaluerer denne monitoren spørringen sin på den samme responsen. Responsen må være JSON.",
+    "sharedIntervalDescription": "Denne monitoren kontrollerer når kilden gjør det, så kildens intervall gjelder. Forsøk telles i kildens kontroller. Hvis kilden slutter å kontrollere, går denne monitoren ned.",
+    "deleteSharedSourceWarning": "{count} monitor av typen Json Spørring (delt respons) leser responsen til denne monitoren og vil gå ned. | {count} monitorer av typen Json Spørring (delt respons) leser responsen til denne monitoren og vil gå ned."
 }

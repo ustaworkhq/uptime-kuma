@@ -1737,5 +1737,10 @@
     "opsimateApiTokenDescription": "Hodnota nastavení API_TOKEN vašeho serveru OpsiMate (výchozí hodnota: opsimate).",
     "trigvDefaultChannel": "obecný",
     "trigvChannelHelp": "Zadejte slug svého kanálu (maximálně 120 znaků). Pokud pole ponecháte prázdné, použije se výchozí název.",
-    "trigvApiKeyDocs": "Dokumentace k API klíči Trigv"
+    "trigvApiKeyDocs": "Dokumentace k API klíči Trigv",
+    "Json Query (shared response)": "Json dotaz (sdílená odpověď)",
+    "Source Monitor": "Zdrojový dohled",
+    "sharedSourceMonitorDescription": "HTTP(s) dohled, jehož odpověď tento dohled kontroluje. Sám neodesílá žádný požadavek: pokaždé, když zdroj provede kontrolu, tento dohled vyhodnotí svůj dotaz nad stejnou odpovědí. Odpověď musí být ve formátu JSON.",
+    "sharedIntervalDescription": "Tento dohled kontroluje vždy, když kontroluje jeho zdroj, proto platí interval zdroje. Počet pokusů se počítá v kontrolách zdroje. Pokud zdroj přestane kontrolovat, tento dohled bude nedostupný.",
+    "deleteSharedSourceWarning": "{count} dohled typu Json dotaz (sdílená odpověď) čte odpověď tohoto dohledu a bude nedostupný. | Počet dohledů typu Json dotaz (sdílená odpověď), které čtou odpověď tohoto dohledu: {count}. Budou nedostupné."
 }

@@ -313,5 +313,10 @@
     "Switch to Light Theme": "Vaheta heledale teemale",
     "Discard": "Loobu",
     "deleteStatusPageMsg": "Kas Sa oled kindel, et soovid kustutada seda staatuse lehte?",
-    "Resend Notification if Down X times consecutively": "Saada teavitus uuesti kui monitor on rikkis X korda järjest"
+    "Resend Notification if Down X times consecutively": "Saada teavitus uuesti kui monitor on rikkis X korda järjest",
+    "Json Query (shared response)": "JSON-päring (jagatud vastus)",
+    "Source Monitor": "Allikaseire",
+    "sharedSourceMonitorDescription": "HTTP(s)-seire, mille vastust see seire kontrollib. See ei saada ise päringut: iga kord, kui allikas kontrollib, hindab see seire oma päringut sama vastuse põhjal. Vastus peab olema JSON.",
+    "sharedIntervalDescription": "See seire kontrollib siis, kui kontrollib tema allikas, seega kehtib allika sagedus. Korduskatsed loevad allika kontrolle. Kui allikas lõpetab kontrollimise, muutub see seire rikkis olekusse.",
+    "deleteSharedSourceWarning": "{count} seire tüübiga JSON-päring (jagatud vastus) loeb selle seire vastust ja muutub rikkis olekusse. | {count} seiret tüübiga JSON-päring (jagatud vastus) loevad selle seire vastust ja muutuvad rikkis olekusse."
 }

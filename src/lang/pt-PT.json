@@ -499,5 +499,10 @@
     "versionIs": "Versão: {version}",
     "Pin this incident": "Fixar este incidente",
     "now": "agora",
-    "time ago": "Há {0}"
+    "time ago": "Há {0}",
+    "Json Query (shared response)": "Consulta JSON (resposta partilhada)",
+    "Source Monitor": "Monitor de origem",
+    "sharedSourceMonitorDescription": "Um monitor HTTP(s) cuja resposta este monitor verifica. Não faz nenhum pedido próprio: sempre que a origem verifica, este monitor avalia a sua consulta sobre a mesma resposta. A resposta tem de ser JSON.",
+    "sharedIntervalDescription": "Este monitor verifica quando a sua origem verifica, pelo que se aplica o intervalo da origem. As novas tentativas contam verificações da origem. Se a origem deixar de verificar, este monitor ficará em baixo.",
+    "deleteSharedSourceWarning": "{count} monitor do tipo Consulta JSON (resposta partilhada) lê a resposta deste monitor e ficará em baixo. | {count} monitores do tipo Consulta JSON (resposta partilhada) leem a resposta deste monitor e ficarão em baixo."
 }

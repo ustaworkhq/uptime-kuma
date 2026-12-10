@@ -1213,5 +1213,10 @@
     "steamApiKeyDescriptionAt": "Steam-pelipalvelimen valvontaan tarvitaan Steam Web API -avain. Voit rekisteröidä API-avaimesi osoitteessa {url}",
     "mqttWebsocketPathExplanation": "WebSocket-polku MQTT:n WebSocket-yhteyksille (esim. /mqtt)",
     "mqttWebsocketPathInvalid": "Käytä kelvollista WebSocket-polun muotoa",
-    "invalidHostnameOrIP": "Virheellinen isäntänimi tai IP-osoite. Isäntänimen on oltava kelvollinen FQDN-nimi. Jokerimerkkejä ei voi käyttää. Nimi voi sisältää alaviivan tai päättyä pisteeseen."
+    "invalidHostnameOrIP": "Virheellinen isäntänimi tai IP-osoite. Isäntänimen on oltava kelvollinen FQDN-nimi. Jokerimerkkejä ei voi käyttää. Nimi voi sisältää alaviivan tai päättyä pisteeseen.",
+    "Json Query (shared response)": "JSON-kysely (jaettu vastaus)",
+    "Source Monitor": "Lähdeseurain",
+    "sharedSourceMonitorDescription": "HTTP(s)-seurain, jonka vastauksen tämä seurain tarkistaa. Se ei lähetä omaa pyyntöä: aina kun lähde tarkistaa, tämä seurain arvioi kyselynsä samasta vastauksesta. Vastauksen on oltava JSON-muotoinen.",
+    "sharedIntervalDescription": "Tämä seurain tarkistaa silloin, kun sen lähde tarkistaa, joten lähteen aikaväli on voimassa. Uusintayritykset lasketaan lähteen tarkistuksina. Jos lähde lakkaa tarkistamasta, tämä seurain menee alas.",
+    "deleteSharedSourceWarning": "{count} JSON-kysely (jaettu vastaus) -tyyppinen seurain lukee tämän seuraimen vastauksen ja menee alas. | {count} JSON-kysely (jaettu vastaus) -tyyppistä seurainta lukee tämän seuraimen vastauksen ja menee alas."
 }

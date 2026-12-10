@@ -980,5 +980,10 @@
     "Loading...": "불러오는 중...",
     "Monitors": "{n} 모니터 | {n} 모니터",
     "days": "{n} 일 | {n} 일",
-    "hours": "{n} 시간 | {n} 시간"
+    "hours": "{n} 시간 | {n} 시간",
+    "Json Query (shared response)": "JSON 쿼리 (공유 응답)",
+    "Source Monitor": "소스 모니터",
+    "sharedSourceMonitorDescription": "이 모니터가 응답을 확인하는 HTTP(s) 모니터입니다. 이 모니터는 자체 요청을 보내지 않습니다. 소스가 확인할 때마다 이 모니터는 같은 응답에 대해 쿼리를 평가합니다. 응답은 JSON이어야 합니다.",
+    "sharedIntervalDescription": "이 모니터는 소스가 확인할 때 확인하므로 소스의 주기가 적용됩니다. 재시도는 소스 확인 횟수로 계산됩니다. 소스가 확인을 멈추면 이 모니터는 오프라인이 됩니다.",
+    "deleteSharedSourceWarning": "JSON 쿼리 (공유 응답) 모니터 {count}개가 이 모니터의 응답을 읽고 있으며 오프라인이 됩니다. | JSON 쿼리 (공유 응답) 모니터 {count}개가 이 모니터의 응답을 읽고 있으며 오프라인이 됩니다."
 }

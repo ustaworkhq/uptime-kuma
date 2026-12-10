@@ -1791,5 +1791,10 @@
     "kwtsmsSenderId": "发信人 ID",
     "kwtsmsApiCredentialsDescription": "请使用 kwtSMS API 用户名和 API 密码（而非账户绑定的手机号码）。可在 kwtSMS 账户的“API”部分找到这些信息（参见 {here}）。",
     "legacyAPIKeyMsg": "2.x 版本的旧版密钥仅适用于 Prometheus 的 `/metrics` 接口。",
-    "Legacy API Keys": "旧版 API 密钥"
+    "Legacy API Keys": "旧版 API 密钥",
+    "Json Query (shared response)": "JSON 查询（共享响应）",
+    "Source Monitor": "源监控项",
+    "sharedSourceMonitorDescription": "本监控项检查其响应的 HTTP(s) 监控项。本监控项不会自行发送请求：每次源进行检查时，本监控项都会在同一响应上计算其查询。响应必须是 JSON。",
+    "sharedIntervalDescription": "本监控项在其源检查时进行检查，因此使用源的心跳间隔。重试次数按源的检查次数计算。如果源停止检查，本监控项将变为故障。",
+    "deleteSharedSourceWarning": "{count} 个 JSON 查询（共享响应）监控项读取此监控项的响应，并将变为故障。 | {count} 个 JSON 查询（共享响应）监控项读取此监控项的响应，并将变为故障。"
 }
