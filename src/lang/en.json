@@ -1667,5 +1667,10 @@
     "kwtsmsSenderIdDescription": "A Sender ID registered in your kwtSMS account. KWT-SMS is a shared test sender; use your own Sender ID in production.",
     "kwtsmsRecipientDescription": "One or more numbers in international format, separated by a comma (for example 965XXXXXXXX). Spaces and a leading + or 00 are removed.",
     "kwtsmsTestMode": "Test mode",
-    "kwtsmsTestModeDescription": "kwtSMS accepts the message but does not deliver it. Use it to check the setup, then turn it off."
+    "kwtsmsTestModeDescription": "kwtSMS accepts the message but does not deliver it. Use it to check the setup, then turn it off.",
+    "Json Query (shared response)": "Json Query (shared response)",
+    "Source Monitor": "Source Monitor",
+    "sharedSourceMonitorDescription": "An HTTP(s) monitor whose response this monitor checks. It makes no request of its own: each time the source checks, this monitor evaluates its query on the same response. The response must be JSON.",
+    "sharedIntervalDescription": "This monitor checks when its source does, so the source's interval applies. Retries count source checks. If the source stops checking, this monitor goes down.",
+    "deleteSharedSourceWarning": "{count} Json Query (shared response) monitor reads this monitor's response and will go down. | {count} Json Query (shared response) monitors read this monitor's response and will go down."
 }

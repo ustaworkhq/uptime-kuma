@@ -469,6 +469,7 @@ app.use(function (req, res, next) {
                 bean.user_id = socket.userID;
 
                 bean.validate();
+                await Monitor.validateSharedSource(bean);
 
                 await R.store(bean);
                 try {
@@ -656,6 +657,7 @@ app.use(function (req, res, next) {
                 bean.ping_per_request_timeout = monitor.ping_per_request_timeout;
 
                 bean.validate();
+                await Monitor.validateSharedSource(bean);
 
                 await R.store(bean);
 

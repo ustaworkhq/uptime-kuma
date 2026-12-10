@@ -17,6 +17,22 @@ export interface CompactMonitor {
     pathName: string;
     interval: number;
     weight: number | null;
+    // Only for "json-query-shared" monitors: the monitor whose response they read
+    sourceMonitorId?: number | null;
+}
+
+/**
+ * Source monitor id of a "json-query-shared" monitor
+ * @param config Raw config JSON of the monitor
+ * @returns Positive integer id, null if missing or invalid
+ */
+function getSourceMonitorId(config: string | null | undefined): number | null {
+    try {
+        const id = Number(JSON.parse(config || "{}")?.sourceMonitorId);
+        return Number.isInteger(id) && id > 0 ? id : null;
+    } catch {
+        return null;
+    }
 }
 
 /**
@@ -34,12 +50,13 @@ export function toCompactMonitor(
         parent?: number | null;
         interval: number;
         weight?: number | null;
+        config?: string | null;
     },
     preloadData: CompactPreloadData
 ): CompactMonitor {
     const path = preloadData.paths.get(monitor.id) || [];
 
-    return {
+    const compact: CompactMonitor = {
         id: monitor.id,
         name: monitor.name,
         type: monitor.type,
@@ -52,4 +69,11 @@ export function toCompactMonitor(
         interval: monitor.interval,
         weight: monitor.weight ?? null,
     };
+
+    // Lets a source's page count the monitors that depend on it
+    if (monitor.type === "json-query-shared") {
+        compact.sourceMonitorId = getSourceMonitorId(monitor.config);
+    }
+
+    return compact;
 }

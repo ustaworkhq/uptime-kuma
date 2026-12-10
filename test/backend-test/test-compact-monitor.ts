@@ -56,6 +56,25 @@ describe("toCompactMonitor()", () => {
         assert.strictEqual(compact.weight, null);
     });
 
+    test("keeps the source monitor id of a json-query-shared monitor only", () => {
+        const dependent = toCompactMonitor(
+            { id: 2, name: "DB", type: "json-query-shared", interval: 60, config: '{"sourceMonitorId":1}' },
+            preload()
+        );
+        const invalid = toCompactMonitor(
+            { id: 3, name: "Bad", type: "json-query-shared", interval: 60, config: "{" },
+            preload()
+        );
+        const http = toCompactMonitor(
+            { id: 1, name: "API", type: "http", interval: 60, config: '{"sourceMonitorId":1}' },
+            preload()
+        );
+
+        assert.strictEqual(dependent.sourceMonitorId, 1);
+        assert.strictEqual(invalid.sourceMonitorId, null);
+        assert.strictEqual("sourceMonitorId" in http, false);
+    });
+
     test("does not include sensitive monitor fields", () => {
         const compact = toCompactMonitor(
             {

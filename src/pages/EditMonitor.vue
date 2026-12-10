@@ -84,6 +84,9 @@
                                         </option>
                                         <option value="grpc-keyword">gRPC(s) - {{ $t("Keyword") }}</option>
                                         <option value="json-query">HTTP(s) - {{ $t("Json Query") }}</option>
+                                        <option value="json-query-shared">
+                                            HTTP(s) - {{ $t("Json Query (shared response)") }}
+                                        </option>
                                         <option value="kafka-producer">Kafka Producer</option>
                                         <option value="mqtt">MQTT</option>
                                         <option value="ntp">NTP</option>
@@ -951,9 +954,41 @@
                                 </div>
                             </template>
 
+                            <!-- Source monitor: Json Query (shared response) only -->
+                            <div v-if="monitor.type === 'json-query-shared'" class="my-3">
+                                <label for="shared-source-monitor" class="form-label">
+                                    {{ $t("Source Monitor") }}
+                                </label>
+                                <select
+                                    id="shared-source-monitor"
+                                    v-model.number="monitor.config.sourceMonitorId"
+                                    class="form-select"
+                                    data-testid="shared-source-monitor-select"
+                                    required
+                                >
+                                    <option
+                                        v-for="source in sharedSourceMonitorList"
+                                        :key="source.id"
+                                        :value="source.id"
+                                    >
+                                        {{ source.pathName }}
+                                    </option>
+                                </select>
+                                <div class="form-text">
+                                    {{ $t("sharedSourceMonitorDescription") }}
+                                </div>
+                            </div>
+
                             <!-- Json Query -->
-                            <!-- For Json Query / SNMP -->
-                            <div v-if="monitor.type === 'json-query' || monitor.type === 'snmp'" class="my-3">
+                            <!-- For Json Query / Json Query (shared response) / SNMP -->
+                            <div
+                                v-if="
+                                    monitor.type === 'json-query' ||
+                                    monitor.type === 'json-query-shared' ||
+                                    monitor.type === 'snmp'
+                                "
+                                class="my-3"
+                            >
                                 <div class="my-2">
                                     <label for="jsonPath" class="form-label mb-0">
                                         {{ $t("Json Query Expression") }}
@@ -1575,8 +1610,19 @@
                                 class="my-3"
                             />
 
+                            <!-- Interval: a Json Query (shared response) monitor checks when its source does -->
+                            <div v-if="monitor.type === 'json-query-shared'" class="my-3">
+                                <label class="form-label">{{ $t("Heartbeat Interval") }}</label>
+                                <div class="form-text">
+                                    <span v-if="sharedSourceMonitor">
+                                        {{ $t("checkEverySecond", [sharedSourceMonitor.interval]) }}
+                                    </span>
+                                    {{ $t("sharedIntervalDescription") }}
+                                </div>
+                            </div>
+
                             <!-- Interval -->
-                            <div class="my-3">
+                            <div v-else class="my-3">
                                 <label for="interval" class="form-label">
                                     {{ $t("Heartbeat Interval") }} ({{ $t("checkEverySecond", [monitor.interval]) }})
                                 </label>
@@ -1617,7 +1663,7 @@
                                 </div>
                             </div>
 
-                            <div v-if="monitor.maxretries" class="my-3">
+                            <div v-if="monitor.maxretries && monitor.type !== 'json-query-shared'" class="my-3">
                                 <label for="retry-interval" class="form-label">
                                     {{ $t("Heartbeat Retry Interval") }}
                                     <span>({{ $t("retryCheckEverySecond", [monitor.retryInterval]) }})</span>
@@ -3593,6 +3639,21 @@ message HealthCheckResponse {
                 }
             }
             return null;
+        },
+
+        // Monitors that can be the source of a "json-query-shared" monitor: HTTP(s) types, not itself
+        sharedSourceMonitorList() {
+            return Object.values(this.$root.monitorList)
+                .filter(
+                    (monitor) =>
+                        ["http", "keyword", "json-query"].includes(monitor.type) && monitor.id !== this.monitor.id
+                )
+                .sort((m1, m2) => m1.pathName.localeCompare(m2.pathName));
+        },
+
+        // The selected source of a "json-query-shared" monitor, if it is loaded
+        sharedSourceMonitor() {
+            return this.$root.monitorList[this.monitor.config?.sourceMonitorId] ?? null;
         },
 
         // Filter result by active state, weight and alphabetical

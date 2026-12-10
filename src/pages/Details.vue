@@ -72,6 +72,22 @@
                     <span>{{ $t("Expected Value") }}:</span>
                     <span class="keyword">{{ monitor.expectedValue }}</span>
                 </span>
+                <span v-if="monitor.type === 'json-query-shared'">
+                    <span>{{ $t("Source Monitor") }}:</span>
+                    <router-link
+                        v-if="$root.monitorList[monitor.config?.sourceMonitorId]"
+                        :to="'/dashboard/' + monitor.config.sourceMonitorId"
+                        class="keyword"
+                    >
+                        {{ $root.monitorList[monitor.config.sourceMonitorId].name }}
+                    </router-link>
+                    <br />
+                    <span>{{ $t("Json Query") }}:</span>
+                    <span class="keyword">{{ monitor.jsonPath }}</span>
+                    <br />
+                    <span>{{ $t("Expected Value") }}:</span>
+                    <span class="keyword">{{ monitor.expectedValue }}</span>
+                </span>
                 <span v-if="monitor.type === 'dns'">
                     [{{ monitor.dns_resolve_type }}] {{ monitor.hostname }}
                     <br />
@@ -410,6 +426,9 @@
                 </div>
                 <div v-else>
                     {{ $t("deleteMonitorMsg") }}
+                    <div v-if="sharedDependentCount > 0" class="mt-2 text-warning">
+                        {{ $t("deleteSharedSourceWarning", sharedDependentCount) }}
+                    </div>
                 </div>
             </Confirm>
 
@@ -503,6 +522,16 @@ export default {
         };
     },
     computed: {
+        // Number of "json-query-shared" monitors that read this monitor's response
+        sharedDependentCount() {
+            return Object.values(this.$root.monitorList).filter(
+                (monitor) =>
+                    monitor.type === "json-query-shared" &&
+                    // The dashboard list is compact (sourceMonitorId); a monitor updated since is full (config)
+                    (monitor.sourceMonitorId ?? monitor.config?.sourceMonitorId) === this.monitor?.id
+            ).length;
+        },
+
         monitor() {
             // The dashboard list only carries the fields the list needs, so this page
             // renders nothing until the full monitor has been fetched
@@ -805,7 +834,7 @@ export default {
                 translationPrefix = "Avg. ";
             }
 
-            if (this.monitor.type === "http" || this.monitor.type === "keyword" || this.monitor.type === "json-query") {
+            if (["http", "keyword", "json-query", "json-query-shared"].includes(this.monitor.type)) {
                 return this.$t(translationPrefix + "Response");
             }
 

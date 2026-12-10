@@ -67,6 +67,8 @@ const { promisify } = require("node:util");
 const brotliCompress = promisify(zlib.brotliCompress);
 const DomainExpiry = require("./domain_expiry");
 const { monitorConfigSchema } = require("../types");
+const SharedResponse = require("../shared-response");
+const { SHARED_JSON_QUERY_TYPE, SHARED_SOURCE_TYPES } = SharedResponse;
 
 const rootCertificates = rootCertificatesFingerprints();
 
@@ -497,6 +499,14 @@ class Monitor extends BeanModel {
         }
 
         const beat = async () => {
+            // Shared response: take the cycle a source monitor handed to this dependent before the
+            // first await, so a cycle arriving while this beat runs is kept for the next beat
+            let incomingCycle = null;
+            if (this.type === SHARED_JSON_QUERY_TYPE) {
+                incomingCycle = this.sharedResult;
+                this.sharedResult = null;
+            }
+
             let beatInterval = this.interval;
 
             if (!beatInterval) {
@@ -523,6 +533,10 @@ class Monitor extends BeanModel {
 
             const isFirstBeat = !previousBeat;
 
+            // Shared response: the outcome of this monitor's own HTTP request, handed to its dependents
+            let sharedCycle = null;
+            let sharedRequestAttempted = false;
+
             let bean = R.dispense("heartbeat");
             bean.monitor_id = this.id;
             bean.time = R.isoDateTimeMillis(dayjs.utc());
@@ -543,7 +557,12 @@ class Monitor extends BeanModel {
                 if (await Monitor.isUnderMaintenance(this.id)) {
                     bean.msg = "Monitor under maintenance";
                     bean.status = MAINTENANCE;
+                    if (SHARED_SOURCE_TYPES.includes(this.type)) {
+                        sharedCycle = { ok: false, maintenance: true };
+                    }
                 } else if (this.type === "http" || this.type === "keyword" || this.type === "json-query") {
+                    sharedRequestAttempted = true;
+
                     // Do not do any queries/high loading things before the "bean.ping"
                     let startTime = dayjs().valueOf();
 
@@ -718,6 +737,14 @@ class Monitor extends BeanModel {
                     bean.msg = `${res.status} - ${res.statusText}`;
                     bean.ping = dayjs().valueOf() - startTime;
 
+                    // Accepted status code: dependents evaluate this response, whatever this monitor's own check says
+                    sharedCycle = {
+                        ok: true,
+                        statusCode: res.status,
+                        data: res.data,
+                        ping: bean.ping,
+                    };
+
                     // in the frontend, the save response is only shown if the saveErrorResponse is set
                     if (this.getSaveResponse() && this.getSaveErrorResponse()) {
                         await this.saveResponseData(bean, res.data);
@@ -786,6 +813,8 @@ class Monitor extends BeanModel {
                             );
                         }
                     }
+                } else if (this.type === SHARED_JSON_QUERY_TYPE) {
+                    await this.checkSharedJsonQuery(bean, incomingCycle);
                 } else if (this.type === "push") {
                     // Type: Push
                     log.debug(
@@ -981,6 +1010,16 @@ class Monitor extends BeanModel {
                     await this.saveResponseData(bean, error.response.data);
                 }
 
+                // Timeout, disallowed status code, network or request setup error: dependents fail too
+                if (sharedRequestAttempted && !sharedCycle) {
+                    sharedCycle = { ok: false, message: bean.msg };
+                }
+
+                // No usable shared response is never UP, not even in upside down mode
+                if (error?.sharedSourceFailure) {
+                    bean.status = DOWN;
+                }
+
                 // If UP come in here, it must be upside down mode
                 // Just reset the retries
                 if (this.isUpsideDown() && bean.status === UP) {
@@ -1015,6 +1054,15 @@ class Monitor extends BeanModel {
             }
 
             bean.retries = retries;
+
+            if (sharedCycle && SharedResponse.hasDependents(this.id)) {
+                SharedResponse.dispatch(this.id, {
+                    ...sharedCycle,
+                    sourceId: this.id,
+                    time: bean.time,
+                    watchdogMs: SharedResponse.watchdogMs(this),
+                });
+            }
 
             log.debug("monitor", `[${this.name}] Check isImportant`);
             let isImportant = Monitor.isImportantBeat(isFirstBeat, previousBeat?.status, bean.status);
@@ -1142,7 +1190,10 @@ class Monitor extends BeanModel {
 
             previousBeat = bean;
 
-            if (!this.isStop) {
+            if (!this.isStop && this.type === SHARED_JSON_QUERY_TYPE) {
+                // Next beat comes with the next source cycle, this timer only catches a silent source
+                scheduleHeartbeat(runSharedBeat, this.sharedWatchdogMs);
+            } else if (!this.isStop) {
                 log.debug("monitor", `[${this.name}] SetTimeout for next check.`);
 
                 let intervalRemainingMs = Math.max(1, beatInterval * 1000 - dayjs().diff(dayjs.utc(bean.time)));
@@ -1169,10 +1220,70 @@ class Monitor extends BeanModel {
 
                 if (!this.isStop) {
                     log.info("monitor", "Try to restart the monitor");
-                    scheduleHeartbeat(safeBeat, this.interval * 1000);
+                    if (this.type === SHARED_JSON_QUERY_TYPE) {
+                        scheduleHeartbeat(runSharedBeat, this.sharedWatchdogMs);
+                    } else {
+                        scheduleHeartbeat(safeBeat, this.interval * 1000);
+                    }
                 }
             }
         };
+
+        /**
+         * Run one beat of a shared response dependent, at most one at a time.
+         * A cycle that arrives meanwhile is kept (newest wins) and evaluated right after.
+         * @returns {Promise<void>}
+         */
+        const runSharedBeat = async () => {
+            if (this.sharedBeatRunning) {
+                this.sharedBeatQueued = true;
+                return;
+            }
+            this.sharedBeatRunning = true;
+            try {
+                await safeBeat();
+            } finally {
+                this.sharedBeatRunning = false;
+            }
+            if (this.sharedBeatQueued && !this.isStop) {
+                this.sharedBeatQueued = false;
+                clearTimeout(this.heartbeatInterval);
+                await runSharedBeat();
+            }
+        };
+
+        if (this.type === SHARED_JSON_QUERY_TYPE) {
+            this.sharedResult = null;
+            this.sharedBeatRunning = false;
+            this.sharedBeatQueued = false;
+
+            /**
+             * Called by the source monitor after each of its requests
+             * @param {object} cycle Outcome of the source's request
+             * @returns {void}
+             */
+            this.receiveSharedResult = (cycle) => {
+                if (this.isStop) {
+                    return;
+                }
+                this.sharedResult = cycle;
+                if (cycle.watchdogMs) {
+                    this.sharedWatchdogMs = cycle.watchdogMs;
+                }
+                if (this.sharedBeatRunning) {
+                    this.sharedBeatQueued = true;
+                    return;
+                }
+                clearTimeout(this.heartbeatInterval);
+                runSharedBeat();
+            };
+
+            await this.registerSharedSource();
+
+            // The first beat waits for the first source cycle; allow one extra period for staggered startup
+            scheduleHeartbeat(runSharedBeat, this.sharedWatchdogMs * 2);
+            return;
+        }
 
         // Delay Push Type
         if (this.type === "push") {
@@ -1181,6 +1292,138 @@ class Monitor extends BeanModel {
             }, this.interval * 1000);
         } else {
             safeBeat();
+        }
+    }
+
+    /**
+     * Find this dependent's source monitor and subscribe to its cycles.
+     * A missing, foreign or unsupported source is not subscribed to, so the
+     * dependent reports it on its next beat instead of ever showing UP.
+     * @returns {Promise<void>}
+     */
+    async registerSharedSource() {
+        this.sharedSourceId = SharedResponse.toSourceId(this.getConfigValue("sourceMonitorId"));
+        this.sharedSourceProblem = null;
+
+        let source = null;
+        if (this.sharedSourceId === null) {
+            this.sharedSourceProblem = "No source monitor configured";
+        } else {
+            source = await R.findOne("monitor", " id = ? ", [this.sharedSourceId]);
+            const problem = Monitor.getSharedSourceProblem(this, source);
+            if (problem) {
+                this.sharedSourceProblem = problem;
+                source = null;
+            }
+        }
+
+        this.sharedWatchdogMs = SharedResponse.watchdogMs(source ?? this);
+
+        if (source) {
+            SharedResponse.register(this.sharedSourceId, this);
+        }
+    }
+
+    /**
+     * Why a monitor cannot be the source of a shared response dependent
+     * @param {object} dependent Dependent monitor (id, user_id)
+     * @param {object|null} source Candidate source monitor
+     * @returns {string|null} Reason, or null if the source is usable
+     */
+    static getSharedSourceProblem(dependent, source) {
+        if (!source || (dependent.user_id ?? null) !== (source.user_id ?? null)) {
+            return "Source monitor not found";
+        }
+        if (dependent.id && source.id === dependent.id) {
+            return "A monitor cannot be its own source";
+        }
+        if (!SHARED_SOURCE_TYPES.includes(source.type)) {
+            return "Source monitor must be an HTTP(s), HTTP(s) - Keyword or HTTP(s) - Json Query monitor";
+        }
+        return null;
+    }
+
+    /**
+     * Check that a shared response dependent points at a usable source of the same user
+     * @param {object} bean Monitor being saved
+     * @returns {Promise<void>}
+     * @throws {Error} If the source is missing, foreign or of an unsupported type
+     */
+    static async validateSharedSource(bean) {
+        if (bean.type !== SHARED_JSON_QUERY_TYPE) {
+            return;
+        }
+        const sourceId = SharedResponse.toSourceId(bean.getConfigValue("sourceMonitorId"));
+        if (sourceId === null) {
+            throw new Error("Source monitor is required");
+        }
+        const source = await R.findOne("monitor", " id = ? ", [sourceId]);
+        const problem = Monitor.getSharedSourceProblem(bean, source);
+        if (problem) {
+            throw new Error(problem);
+        }
+    }
+
+    /**
+     * Evaluate a shared response dependent against the cycle its source handed over.
+     * Sets bean to UP, or throws if the source failed, went silent, or the body is not JSON.
+     * @param {import("redbean-node").Bean} bean Heartbeat being built
+     * @param {object|null} cycle Source cycle, null if none arrived in time
+     * @returns {Promise<void>}
+     */
+    async checkSharedJsonQuery(bean, cycle) {
+        const sourceFailure = (message) => {
+            const error = new Error(message);
+            error.sharedSourceFailure = true;
+            return error;
+        };
+
+        if (!cycle) {
+            if (this.sharedSourceProblem) {
+                throw sourceFailure(`${this.sharedSourceProblem} (#${this.sharedSourceId ?? "-"})`);
+            }
+            throw sourceFailure(
+                `No response from source monitor #${this.sharedSourceId} within ${Math.round(this.sharedWatchdogMs / 1000)}s`
+            );
+        }
+
+        if (cycle.maintenance) {
+            bean.status = MAINTENANCE;
+            bean.msg = "Source monitor under maintenance";
+            return;
+        }
+
+        if (!cycle.ok) {
+            throw sourceFailure(`Source request failed: ${cycle.message}`);
+        }
+
+        bean.ping = cycle.ping;
+
+        // Axios already parsed a JSON body; a string or buffer left here is not JSON.
+        // Do not rely on evaluateJsonQuery(), which would evaluate it as plain text.
+        let data = cycle.data;
+        if (typeof data === "string" || Buffer.isBuffer(data)) {
+            try {
+                data = JSON.parse(data.toString());
+            } catch {
+                throw sourceFailure(`Shared response is not valid JSON (HTTP ${cycle.statusCode})`);
+            }
+        }
+
+        const { status, response } = await evaluateJsonQuery(
+            data,
+            this.jsonPath,
+            this.jsonPathOperator,
+            this.expectedValue
+        );
+
+        if (status) {
+            bean.status = UP;
+            bean.msg = `JSON query passes (comparing ${response} ${this.jsonPathOperator} ${this.expectedValue})`;
+        } else {
+            throw new Error(
+                `JSON query does not pass (comparing ${response} ${this.jsonPathOperator} ${this.expectedValue})`
+            );
         }
     }
 
@@ -1283,6 +1526,10 @@ class Monitor extends BeanModel {
         clearTimeout(this.heartbeatInterval);
         this.nextHeartbeat = null;
         this.isStop = true;
+
+        if (this.type === SHARED_JSON_QUERY_TYPE) {
+            SharedResponse.unregister(this.sharedSourceId, this);
+        }
 
         this.prometheus?.remove();
     }
@@ -1797,6 +2044,19 @@ class Monitor extends BeanModel {
                 JSON.parse(this.accepted_statuscodes_json);
             } catch (e) {
                 throw new Error(`Accepted status codes must be valid JSON: ${e.message}`);
+            }
+        }
+
+        if (this.type === SHARED_JSON_QUERY_TYPE) {
+            const sourceId = SharedResponse.toSourceId(this.getConfigValue("sourceMonitorId"));
+            if (sourceId === null) {
+                throw new Error("Source monitor is required");
+            }
+            if (this.id && sourceId === Number(this.id)) {
+                throw new Error("A monitor cannot be its own source");
+            }
+            if (!this.jsonPathOperator || this.expectedValue === undefined || this.expectedValue === null) {
+                throw new Error("Condition and expected value are required");
             }
         }
 
