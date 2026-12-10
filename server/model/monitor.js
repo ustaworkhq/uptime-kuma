@@ -537,6 +537,11 @@ class Monitor extends BeanModel {
             let sharedCycle = null;
             let sharedRequestAttempted = false;
 
+            // A source edited into a type that cannot share its response tells its remaining dependents why
+            if (!SHARED_SOURCE_TYPES.includes(this.type) && SharedResponse.hasDependents(this.id)) {
+                sharedCycle = { ok: false, problem: Monitor.getSharedSourceProblem({ user_id: this.user_id }, this) };
+            }
+
             let bean = R.dispense("heartbeat");
             bean.monitor_id = this.id;
             bean.time = R.isoDateTimeMillis(dayjs.utc());
@@ -728,6 +733,19 @@ class Monitor extends BeanModel {
                         });
                     });
 
+                    // Keep the raw body for dependents: Axios turns the JSON string literal "ok" into ok,
+                    // which could not be told apart from a body that is not JSON at all
+                    let rawBody;
+                    if (SharedResponse.hasDependents(this.id)) {
+                        options.transformResponse = [
+                            (data) => {
+                                rawBody = data;
+                                return data;
+                            },
+                            ...[].concat(axios.defaults.transformResponse),
+                        ];
+                    }
+
                     log.debug("monitor", `[${this.name}] Axios Options: ${JSON.stringify(options)}`);
                     log.debug("monitor", `[${this.name}] Axios Request`);
 
@@ -744,6 +762,9 @@ class Monitor extends BeanModel {
                         data: res.data,
                         ping: bean.ping,
                     };
+                    if (typeof rawBody === "string") {
+                        sharedCycle.rawBody = rawBody;
+                    }
 
                     // in the frontend, the save response is only shown if the saveErrorResponse is set
                     if (this.getSaveResponse() && this.getSaveErrorResponse()) {
@@ -1379,8 +1400,14 @@ class Monitor extends BeanModel {
         };
 
         if (!cycle) {
-            if (this.sharedSourceProblem) {
-                throw sourceFailure(`${this.sharedSourceProblem} (#${this.sharedSourceId ?? "-"})`);
+            let problem = this.sharedSourceProblem;
+            if (!problem) {
+                // The source may have been deleted, or edited into a type that cannot share its response
+                const source = await R.findOne("monitor", " id = ? ", [this.sharedSourceId]);
+                problem = Monitor.getSharedSourceProblem(this, source);
+            }
+            if (problem) {
+                throw sourceFailure(`${problem} (#${this.sharedSourceId ?? "-"})`);
             }
             throw sourceFailure(
                 `No response from source monitor #${this.sharedSourceId} within ${Math.round(this.sharedWatchdogMs / 1000)}s`
@@ -1393,16 +1420,33 @@ class Monitor extends BeanModel {
             return;
         }
 
+        if (cycle.problem) {
+            throw sourceFailure(`${cycle.problem} (#${this.sharedSourceId})`);
+        }
+
         if (!cycle.ok) {
             throw sourceFailure(`Source request failed: ${cycle.message}`);
         }
 
         bean.ping = cycle.ping;
 
-        // Axios already parsed a JSON body; a string or buffer left here is not JSON.
-        // Do not rely on evaluateJsonQuery(), which would evaluate it as plain text.
+        // Do not rely on evaluateJsonQuery() to reject a body that is not JSON: it would evaluate it as plain text
         let data = cycle.data;
-        if (typeof data === "string" || Buffer.isBuffer(data)) {
+        if (typeof cycle.rawBody === "string") {
+            // Parse the raw body once and evaluate exactly what it contains, so the JSON string
+            // literal "ok" stays the string ok and "123" stays a string, not the number 123
+            try {
+                data = JSON.parse(cycle.rawBody);
+            } catch {
+                throw sourceFailure(`Shared response is not valid JSON (HTTP ${cycle.statusCode})`);
+            }
+            if (typeof data === "string") {
+                // evaluateJsonQuery() parses a string again, so hand it over still encoded
+                data = JSON.stringify(data);
+            }
+        } else if (typeof data === "string" || Buffer.isBuffer(data)) {
+            // No raw body (the request started before this dependent subscribed):
+            // Axios already parsed a JSON body, so a string or buffer left here is not JSON
             try {
                 data = JSON.parse(data.toString());
             } catch {

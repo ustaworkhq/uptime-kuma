@@ -19,12 +19,21 @@ const { Notification } = require("../../server/notification");
 const { Prometheus } = require("../../server/prometheus");
 const { Settings } = require("../../server/settings");
 const { UptimeCalculator } = require("../../server/uptime-calculator");
-const { UP, DOWN } = require("../../src/util");
+const { UP, DOWN, PENDING } = require("../../src/util");
 
 const DB_DIR = "./data/test-shared-json-query";
 const testDb = new TestDB(DB_DIR);
 
-type Mode = "partial" | "ok" | "503-json" | "500-json" | "slow" | "invalid";
+type Mode =
+    | "partial"
+    | "ok"
+    | "503-json"
+    | "500-json"
+    | "slow"
+    | "invalid"
+    | "plain-ok"
+    | "json-string"
+    | "json-numeric-string";
 
 /**
  * Local health endpoint; counts every request it receives
@@ -32,6 +41,7 @@ type Mode = "partial" | "ok" | "503-json" | "500-json" | "slow" | "invalid";
 const fixture = {
     mode: "partial" as Mode,
     requests: 0,
+    port: 0,
     url: "",
     server: null as http.Server | null,
 };
@@ -222,6 +232,14 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
             if (mode === "invalid") {
                 res.writeHead(200, { "Content-Type": "text/plain" });
                 res.end("<html>Service maintenance</html>");
+            } else if (mode === "plain-ok") {
+                // The text ok, which is not JSON
+                res.writeHead(200, { "Content-Type": "text/plain" });
+                res.end("ok");
+            } else if (mode === "json-string" || mode === "json-numeric-string") {
+                // A top-level JSON string literal, which Axios decodes to a plain string
+                res.writeHead(200, { "Content-Type": "application/json" });
+                res.end(JSON.stringify(mode === "json-string" ? "ok" : "123"));
             } else if (mode === "slow") {
                 setTimeout(() => {
                     res.writeHead(200, { "Content-Type": "application/json" });
@@ -235,6 +253,7 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
         });
         await new Promise<void>((resolve) => fixture.server!.listen(0, "127.0.0.1", resolve));
         const port = (fixture.server.address() as AddressInfo).port;
+        fixture.port = port;
         fixture.url = `http://127.0.0.1:${port}/health`;
         notificationBase = `http://127.0.0.1:${port}`;
     });
@@ -471,6 +490,233 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
         });
     });
 
+    test("beat() evaluates a top-level JSON string body and recovers to it from a plain text body", async () => {
+        SharedResponse.settings.watchdogGraceMs = 10000;
+        const sourceId = await createMonitor({ name: "string-source", type: "http", url: fixture.url });
+        const whole = await createDependent("whole-body", sourceId, "$");
+        const bodyType = await createDependent("body-type", sourceId, "$type($)", { expectedValue: "string" });
+        const dependents = [whole, bodyType];
+        for (const id of dependents) {
+            await startMonitor(id);
+        }
+
+        // The text ok is not JSON, although Axios hands it over as the same string as the JSON "ok"
+        fixture.mode = "plain-ok";
+        let latest = await runOneCycle(sourceId, dependents);
+        for (const id of dependents) {
+            assert.strictEqual(latest[id].status, DOWN, `dependent #${id}`);
+            assert.strictEqual(latest[id].msg, "Shared response is not valid JSON (HTTP 200)");
+        }
+
+        fixture.mode = "json-string";
+        latest = await runOneCycle(sourceId, dependents);
+        assert.strictEqual(latest[whole].status, UP);
+        assert.strictEqual(latest[whole].msg, "JSON query passes (comparing ok == ok)");
+        assert.strictEqual(latest[whole].important, 1, "recovery is important");
+        assert.strictEqual(latest[bodyType].status, UP);
+
+        // "123" stays a string instead of turning into the number 123
+        fixture.mode = "json-numeric-string";
+        latest = await runOneCycle(sourceId, dependents);
+        assert.strictEqual(latest[bodyType].status, UP, latest[bodyType].msg);
+        assert.strictEqual(latest[bodyType].msg, "JSON query passes (comparing string == string)");
+        assert.strictEqual(latest[whole].status, DOWN);
+    });
+
+    describe("dependent retries count source cycles", () => {
+        let sourceId = 0;
+        let retrying = 0;
+        let invertedRetrying = 0;
+        let dependents: number[] = [];
+
+        before(async () => {
+            SharedResponse.settings.watchdogGraceMs = 10000;
+            sourceId = await createMonitor({ name: "retry-source", type: "http", url: fixture.url, timeout: 0.5 });
+            retrying = await createDependent("retrying-db", sourceId, "checks.db", { maxretries: 2 });
+            // Upside down: UP while the redis check fails
+            invertedRetrying = await createDependent("retrying-redis-inverted", sourceId, "checks.redis", {
+                maxretries: 2,
+                upsideDown: 1,
+            });
+            dependents = [retrying, invertedRetrying];
+            for (const id of dependents) {
+                await startMonitor(id);
+            }
+
+            fixture.mode = "partial";
+            const latest = await runOneCycle(sourceId, dependents);
+            for (const id of dependents) {
+                assert.strictEqual(latest[id].status, UP, `dependent #${id} starts UP`);
+            }
+        });
+
+        test("beat() reports PENDING while retries remain, then DOWN with one notification and no extra requests", async () => {
+            fixture.mode = "500-json";
+            const requestsBefore = fixture.requests;
+            const hitsBefore = notificationHits.length;
+            const rows: Record<number, any[]> = { [retrying]: [], [invertedRetrying]: [] };
+
+            for (let cycle = 0; cycle < 3; cycle++) {
+                const latest = await runOneCycle(sourceId, dependents);
+                for (const id of dependents) {
+                    rows[id].push(latest[id]);
+                }
+                if (cycle < 2) {
+                    await sleep(200);
+                    for (const id of dependents) {
+                        assert.ok(
+                            !notificationHits.slice(hitsBefore).includes(`/notify/${id}`),
+                            `no notification for #${id} while retries remain`
+                        );
+                    }
+                }
+            }
+
+            // Upside down mode never turns a failed source request into UP
+            for (const id of dependents) {
+                assert.deepStrictEqual(
+                    rows[id].map((row) => row.status),
+                    [PENDING, PENDING, DOWN],
+                    `dependent #${id}`
+                );
+                assert.deepStrictEqual(
+                    rows[id].map((row) => row.retries),
+                    [1, 2, 3]
+                );
+                assert.deepStrictEqual(
+                    rows[id].map((row) => row.important),
+                    [0, 0, 1]
+                );
+                for (const row of rows[id]) {
+                    assert.strictEqual(row.msg, "Source request failed: Request failed with status code 500");
+                }
+            }
+            assert.strictEqual(fixture.requests - requestsBefore, 3, "retries wait for source cycles, no own requests");
+            await waitFor(
+                () => dependents.every((id) => notificationHits.slice(hitsBefore).includes(`/notify/${id}`)),
+                5000,
+                "one DOWN notification per dependent"
+            );
+        });
+
+        test("beat() resets retries on the next valid response", async () => {
+            fixture.mode = "partial";
+            const hitsBefore = notificationHits.length;
+            let latest = await runOneCycle(sourceId, dependents);
+            for (const id of dependents) {
+                assert.strictEqual(latest[id].status, UP, `dependent #${id}`);
+                assert.strictEqual(latest[id].retries, 0);
+                assert.strictEqual(latest[id].important, 1);
+            }
+            await waitFor(
+                () => dependents.every((id) => notificationHits.slice(hitsBefore).includes(`/notify/${id}`)),
+                5000,
+                "one recovery notification per dependent"
+            );
+
+            fixture.mode = "500-json";
+            latest = await runOneCycle(sourceId, dependents);
+            for (const id of dependents) {
+                assert.strictEqual(latest[id].status, PENDING, `a new failure of #${id} starts counting again`);
+                assert.strictEqual(latest[id].retries, 1);
+            }
+        });
+    });
+
+    test("watchdog beats consume retries while the source is silent", async () => {
+        SharedResponse.settings.watchdogGraceMs = 300;
+        fixture.mode = "ok";
+        const sourceId = await createMonitor({
+            name: "silent-source",
+            type: "http",
+            url: fixture.url,
+            interval: 1,
+            retryInterval: 1,
+            timeout: 0.5,
+        });
+        const dependent = await createDependent("silent-retrying", sourceId, "checks.db", { maxretries: 2 });
+        const monitor = await startMonitor(dependent);
+        const source = await startMonitor(sourceId);
+
+        await waitFor(async () => (await beats(dependent)).at(-1)?.status === UP, 5000, "dependent UP");
+        await source.stop();
+        await sleep(600);
+        const requestsAfterStop = fixture.requests;
+
+        const silentBeats = async () => {
+            const rows = await beats(dependent);
+            const lastUp = rows.findLastIndex((row) => row.status === UP);
+            return rows.slice(lastUp + 1);
+        };
+        const rows = await waitFor(
+            async () => {
+                const list = await silentBeats();
+                return list.length >= 3 ? list.slice(0, 3) : null;
+            },
+            10000,
+            "three watchdog beats"
+        );
+        await monitor.stop();
+
+        assert.deepStrictEqual(
+            rows.map((row) => row.status),
+            [PENDING, PENDING, DOWN]
+        );
+        for (const row of rows) {
+            assert.strictEqual(row.msg, `No response from source monitor #${sourceId} within 2s`);
+        }
+        assert.strictEqual(fixture.requests, requestsAfterStop, "the watchdog makes no request of its own");
+    });
+
+    test("dependents report an unsupported source type after their source is edited to another type", async () => {
+        SharedResponse.settings.watchdogGraceMs = 10000;
+        fixture.mode = "ok";
+        const sourceId = await createMonitor({
+            name: "retyped-source",
+            type: "http",
+            url: fixture.url,
+            interval: 1,
+            retryInterval: 1,
+            timeout: 0.5,
+        });
+        const dependent = await createDependent("retyped-dependent", sourceId, "checks.db");
+        const monitor = await startMonitor(dependent);
+        let latest = await runOneCycle(sourceId, [dependent]);
+        assert.strictEqual(latest[dependent].status, UP);
+
+        // Edit the source into a TCP port monitor; editMonitor stores it, then restarts it
+        await R.exec("UPDATE monitor SET type = 'port', hostname = '127.0.0.1', port = ? WHERE id = ?", [
+            fixture.port,
+            sourceId,
+        ]);
+        SharedResponse.settings.watchdogGraceMs = 300;
+        latest = await runOneCycle(sourceId, [dependent]);
+        const unsupported = `Source monitor must be an HTTP(s), HTTP(s) - Keyword or HTTP(s) - Json Query monitor (#${sourceId})`;
+        assert.strictEqual(latest[sourceId].status, UP, "the edited source runs its own check");
+        assert.strictEqual(latest[dependent].status, DOWN);
+        assert.strictEqual(latest[dependent].msg, unsupported);
+
+        // With no further cycle, the watchdog checks the source again instead of reporting silence
+        const count = (await beats(dependent)).length;
+        const watchdogRow = await waitFor(
+            async () => (await beats(dependent))[count],
+            5000,
+            "watchdog beat after the type change"
+        );
+        assert.strictEqual(watchdogRow.status, DOWN);
+        assert.strictEqual(watchdogRow.msg, unsupported);
+
+        await R.exec("DELETE FROM monitor WHERE id = ?", [sourceId]);
+        const deletedRow = await waitFor(
+            async () => (await beats(dependent))[count + 1],
+            5000,
+            "watchdog beat after the deletion"
+        );
+        await monitor.stop();
+        assert.strictEqual(deletedRow.status, DOWN);
+        assert.strictEqual(deletedRow.msg, `Source monitor not found (#${sourceId})`);
+    });
+
     test("watchdog marks dependents DOWN when the source stops sending cycles", async () => {
         SharedResponse.settings.watchdogGraceMs = 300;
         fixture.mode = "ok";
@@ -549,7 +795,12 @@ describe("Shared response JSON Query monitors (json-query-shared)", () => {
         );
         assert.notStrictEqual(bean.status, UP);
 
-        await monitor.checkSharedJsonQuery(bean, { ok: true, statusCode: 200, data: '"ok"', ping: 1 });
+        // The raw body tells the decoded JSON string literal "ok" apart from the text ok
+        await assert.rejects(
+            monitor.checkSharedJsonQuery(bean, { ok: true, statusCode: 200, data: "ok", rawBody: "ok", ping: 1 }),
+            (error: any) => error.sharedSourceFailure === true && /not valid JSON/.test(error.message)
+        );
+        await monitor.checkSharedJsonQuery(bean, { ok: true, statusCode: 200, data: "ok", rawBody: '"ok"', ping: 1 });
         assert.strictEqual(bean.status, UP, "a JSON string body is valid JSON");
     });
 
