@@ -820,5 +820,11 @@
     "versionIs": "Version: {version}",
     "enableSSL": "Slå SSL/TLS til",
     "mariadbUseSSLHelptext": "Slå krypteret forbindelse til mod databasen. Påkrævet for de fleste cloud databaser.",
-    "mariadbCaCertificateLabel": "CA certifikat"
+    "mariadbCaCertificateLabel": "CA certifikat",
+    "Shared Response": "Delt svar",
+    "Source Monitor": "Kildeovervåger",
+    "sharedResponseDescription": "Denne overvåger sender ikke sin egen forespørgsel. Den vurderer hvert svar fra den valgte HTTP(s)-overvåger.",
+    "noSharedSourceMonitor": "Opret først en HTTP(s)-overvåger, der kan bruges som kilde.",
+    "sharedIntervalDescription": "Intervallet kommer fra kildeovervågeren og kan kun ændres der.",
+    "deleteSharedSourceWarning": "Én overvåger bruger denne overvåger som kilde og vil gå til DOWN. | {count} overvågere bruger denne overvåger som kilde og vil gå til DOWN."
 }

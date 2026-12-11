@@ -1678,5 +1678,11 @@
     "milkySafetyTips": "Saugumo tikslais būtina nustatyti prieigos raktą",
     "smsgatewayUrlHelptext": "Jūsų SMS šliuzo bazinis URL be API kelio.",
     "smsgatewayTo": "Telefono numeris (-iai)",
-    "smsgatewayToHelptext": "Kableliais atskirtas gavėjų telefono numerių sąrašas tarptautiniu formatu (pvz., +15551234567)"
+    "smsgatewayToHelptext": "Kableliais atskirtas gavėjų telefono numerių sąrašas tarptautiniu formatu (pvz., +15551234567)",
+    "Shared Response": "Bendras atsakas",
+    "Source Monitor": "Šaltinio stebėjimas",
+    "sharedResponseDescription": "Šis stebėjimas nesiunčia savo užklausos. Jis įvertina kiekvieną pasirinkto HTTP(s) stebėjimo atsaką.",
+    "noSharedSourceMonitor": "Pirmiausia sukurkite HTTP(s) stebėjimą, kurį naudosite kaip šaltinį.",
+    "sharedIntervalDescription": "Intervalas imamas iš šaltinio stebėjimo ir gali būti keičiamas tik ten.",
+    "deleteSharedSourceWarning": "Vienas stebėjimas naudoja šį stebėjimą kaip šaltinį ir pereis į būseną DOWN. | Stebėjimų, kurie naudoja šį stebėjimą kaip šaltinį ir pereis į būseną DOWN, skaičius: {count}."
 }

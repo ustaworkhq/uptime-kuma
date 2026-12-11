@@ -1747,5 +1747,11 @@
     "kwtsmsSenderIdDescription": "Identifikátor odosielateľa zaregistrovaný vo vašom účte kwtSMS. KWT-SMS je zdieľaný testovací odosielateľ; v produkčnom prostredí používajte svoj vlastný identifikátor odosielateľa.",
     "kwtsmsRecipientDescription": "Jedno alebo viac čísel v medzinárodnom formáte, oddelených čiarkou (napríklad 965XXXXXXXX). Medzery a úvodné znamienko + alebo 00 sa odstránia.",
     "kwtsmsTestMode": "Testovací režim",
-    "kwtsmsTestModeDescription": "kwtSMS správu prijme, ale nedoručí ju. Použite túto funkciu na skontrolovanie nastavenia a potom ju vypnite."
+    "kwtsmsTestModeDescription": "kwtSMS správu prijme, ale nedoručí ju. Použite túto funkciu na skontrolovanie nastavenia a potom ju vypnite.",
+    "Shared Response": "Zdieľaná odpoveď",
+    "Source Monitor": "Zdrojové sledovanie",
+    "sharedResponseDescription": "Toto sledovanie neodosiela vlastnú požiadavku. Vyhodnocuje každú odpoveď vybraného HTTP(s) sledovania.",
+    "noSharedSourceMonitor": "Najprv vytvorte HTTP(s) sledovanie, ktoré bude slúžiť ako zdroj.",
+    "sharedIntervalDescription": "Interval sa preberá zo zdrojového sledovania a dá sa zmeniť iba tam.",
+    "deleteSharedSourceWarning": "Jedno sledovanie používa toto sledovanie ako zdroj a prejde do stavu DOWN. | Počet sledovaní, ktoré používajú toto sledovanie ako zdroj a prejdú do stavu DOWN: {count}."
 }

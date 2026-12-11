@@ -313,5 +313,11 @@
     "Switch to Light Theme": "Vaheta heledale teemale",
     "Discard": "Loobu",
     "deleteStatusPageMsg": "Kas Sa oled kindel, et soovid kustutada seda staatuse lehte?",
-    "Resend Notification if Down X times consecutively": "Saada teavitus uuesti kui monitor on rikkis X korda järjest"
+    "Resend Notification if Down X times consecutively": "Saada teavitus uuesti kui monitor on rikkis X korda järjest",
+    "Shared Response": "Jagatud vastus",
+    "Source Monitor": "Allikaseire",
+    "sharedResponseDescription": "See seire ei saada oma päringut. See hindab valitud HTTP(s) seire iga vastust.",
+    "noSharedSourceMonitor": "Loo esmalt HTTP(s) seire, mida kasutada allikana.",
+    "sharedIntervalDescription": "Sagedus võetakse allikaseirest ja seda saab muuta ainult seal.",
+    "deleteSharedSourceWarning": "Üks seire kasutab seda seiret allikana ja läheb olekusse DOWN. | {count} seiret kasutavad seda seiret allikana ja lähevad olekusse DOWN."
 }

@@ -93,5 +93,11 @@
     "Not available, please setup.": "Mavjud emas, sozlang.",
     "Light": "Yorug'",
     "Dark": "Qorung'u",
-    "Auto": "Avto"
+    "Auto": "Avto",
+    "Shared Response": "Umumiy javob",
+    "Source Monitor": "Manba monitor",
+    "sharedResponseDescription": "Bu monitor o'z so'rovini yubormaydi. U tanlangan HTTP(s) monitorning har bir javobini baholaydi.",
+    "noSharedSourceMonitor": "Manba sifatida foydalanish uchun avval HTTP(s) monitor yarating.",
+    "sharedIntervalDescription": "Interval manba monitordan olinadi va faqat o'sha yerda o'zgartirilishi mumkin.",
+    "deleteSharedSourceWarning": "Bitta monitor bu monitordan manba sifatida foydalanadi va DOWN holatiga o'tadi. | {count} ta monitor bu monitordan manba sifatida foydalanadi va DOWN holatiga o'tadi."
 }

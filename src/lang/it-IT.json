@@ -1762,5 +1762,11 @@
     "kwtsmsSenderIdDescription": "Un ID mittente registrato nel tuo account kwtSMS. KWT-SMS è un mittente di prova condiviso; in fase di produzione, utilizza un tuo ID mittente specifico.",
     "kwtsmsRecipientDescription": "Uno o più numeri in formato internazionale, separati da una virgola (ad esempio 965XXXXXXXX). Gli spazi e il simbolo \"+\" o la sequenza \"00\" all'inizio vengono rimossi.",
     "kwtsmsTestMode": "Modalità prova",
-    "kwtsmsTestModeDescription": "kwtSMS accetta il messaggio ma non lo recapita. Usalo per verificare la configurazione, poi disattivalo."
+    "kwtsmsTestModeDescription": "kwtSMS accetta il messaggio ma non lo recapita. Usalo per verificare la configurazione, poi disattivalo.",
+    "Shared Response": "Risposta condivisa",
+    "Source Monitor": "Monitoraggio sorgente",
+    "sharedResponseDescription": "Questo monitoraggio non invia richieste proprie. Valuta ogni risposta del monitoraggio HTTP(s) selezionato.",
+    "noSharedSourceMonitor": "Crea prima un monitoraggio HTTP(s) da usare come sorgente.",
+    "sharedIntervalDescription": "L'intervallo di controllo proviene dal monitoraggio sorgente e può essere modificato solo lì.",
+    "deleteSharedSourceWarning": "Un monitoraggio usa questo monitoraggio come sorgente e passerà a DOWN. | {count} monitoraggi usano questo monitoraggio come sorgente e passeranno a DOWN."
 }

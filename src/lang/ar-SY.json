@@ -714,5 +714,11 @@
     "confirmUninstallPlugin": "هل أنت متأكد من أنك تريد إلغاء تثبيت هذا المكون الإضافي؟",
     "settingUpDatabaseMSG": "يرجى الإنتظار ، نقوم بإعداد قاعدة البيانات و قد يستغرق الأمر بعض الوقت.",
     "setupDatabaseChooseDatabase": "ما هي قاعدة البيانات التي تريد استخدامها؟",
-    "dbName": "إسم قاعدة البيانات"
+    "dbName": "إسم قاعدة البيانات",
+    "Shared Response": "استجابة مشتركة",
+    "Source Monitor": "المراقب المصدر",
+    "sharedResponseDescription": "لا يرسل هذا المراقب أي طلب خاص به، بل يقيّم كل استجابة لمراقب HTTP(s) المحدد.",
+    "noSharedSourceMonitor": "أنشئ مراقب HTTP(s) أولاً لاستخدامه كمصدر.",
+    "sharedIntervalDescription": "الفاصل الزمني مأخوذ من المراقب المصدر ولا يمكن تغييره إلا هناك.",
+    "deleteSharedSourceWarning": "يستخدم مراقب واحد هذا المراقب كمصدر وسيصبح DOWN. | يستخدم {count} من المراقبات هذا المراقب كمصدر وستصبح DOWN."
 }
