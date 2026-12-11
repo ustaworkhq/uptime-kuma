@@ -1,0 +1,290 @@
+const { R } = require("redbean-node");
+const { log, UP, MAINTENANCE } = require("../src/util");
+
+/**
+ * Monitor type that evaluates the response of another monitor instead of making its own request.
+ */
+const SHARED_TYPE = "json-query-shared";
+
+/**
+ * Monitor types whose response can be shared with dependents.
+ */
+const SOURCE_TYPES = ["http", "keyword", "json-query"];
+
+/**
+ * Extra time a dependent waits for a source cycle before it records a non-UP beat.
+ * Exposed so tests can shorten it.
+ */
+const watchdog = {
+    graceMs: 10 * 1000,
+};
+
+/**
+ * Source monitor ID → (dependent monitor ID → handler)
+ * @type {Map<number, Map<number, Function>>}
+ */
+const subscribers = new Map();
+
+let lastCycleId = 0;
+
+/**
+ * Error for failures of the shared source or its body. Upside-down mode never turns it into UP.
+ */
+class SharedSourceError extends Error {
+    /**
+     * @param {string} message Heartbeat message
+     */
+    constructor(message) {
+        super(message);
+        this.sharedSourceFailure = true;
+    }
+}
+
+/**
+ * Register a dependent to receive every cycle of a source.
+ * A second call for the same dependent replaces its handler.
+ * @param {number} sourceId Source monitor ID
+ * @param {number} dependentId Dependent monitor ID
+ * @param {Function} handler Called with each cycle
+ * @returns {void}
+ */
+function subscribe(sourceId, dependentId, handler) {
+    sourceId = Number(sourceId);
+    if (!subscribers.has(sourceId)) {
+        subscribers.set(sourceId, new Map());
+    }
+    subscribers.get(sourceId).set(Number(dependentId), handler);
+}
+
+/**
+ * Remove a dependent, but only if the handler is still the registered one,
+ * so stopping an old instance never removes the instance that replaced it.
+ * @param {number} sourceId Source monitor ID
+ * @param {number} dependentId Dependent monitor ID
+ * @param {Function} handler Handler given to subscribe()
+ * @returns {void}
+ */
+function unsubscribe(sourceId, dependentId, handler) {
+    sourceId = Number(sourceId);
+    const subs = subscribers.get(sourceId);
+    if (!subs) {
+        return;
+    }
+    if (subs.get(Number(dependentId)) === handler) {
+        subs.delete(Number(dependentId));
+    }
+    if (subs.size === 0) {
+        subscribers.delete(sourceId);
+    }
+}
+
+/**
+ * Number of dependents currently registered for a source
+ * @param {number} sourceId Source monitor ID
+ * @returns {number} Count
+ */
+function subscriberCount(sourceId) {
+    return subscribers.get(Number(sourceId))?.size ?? 0;
+}
+
+/**
+ * Hand one source cycle to every registered dependent.
+ * Handlers run on a later microtask, so the source never waits for them,
+ * and a handler that throws affects neither the source nor its siblings.
+ * @param {number} sourceId Source monitor ID
+ * @param {object} result Cycle result built by the source beat
+ * @returns {number} Number of dependents the cycle was handed to
+ */
+function dispatch(sourceId, result) {
+    const subs = subscribers.get(Number(sourceId));
+    if (!subs || subs.size === 0) {
+        return 0;
+    }
+
+    const cycle = Object.freeze({
+        ...result,
+        sourceId: Number(sourceId),
+        cycleId: ++lastCycleId,
+    });
+
+    for (const [dependentId, handler] of subs) {
+        Promise.resolve()
+            .then(() => handler(cycle))
+            .catch((e) => {
+                log.error("shared-response", `Dependent #${dependentId} failed to receive a cycle: ${e.message}`);
+            });
+    }
+    return subs.size;
+}
+
+/**
+ * Classify a failed request
+ * @param {Error} error Error thrown by the request
+ * @returns {"timeout"|"status"|"network"} Kind of failure
+ */
+function errorKindOf(error) {
+    if (
+        error?.name === "CanceledError" ||
+        error?.code === "ECONNABORTED" ||
+        error?.code === "ETIMEDOUT" ||
+        (typeof error?.message === "string" && error.message.includes("timeout"))
+    ) {
+        return "timeout";
+    }
+    if (error?.response) {
+        return "status";
+    }
+    return "network";
+}
+
+/**
+ * How long a dependent waits for the next cycle of a source
+ * @param {object} source Source monitor (interval, retryInterval, timeout in seconds)
+ * @returns {number} Milliseconds
+ */
+function watchdogMs(source) {
+    const interval = Math.max(Number(source?.interval) || 0, Number(source?.retryInterval) || 0, 1);
+    const timeout = Number(source?.timeout) > 0 ? Number(source.timeout) : interval * 0.8;
+    return Math.round((interval + timeout) * 1000 + watchdog.graceMs);
+}
+
+/**
+ * Check the source of a shared JSON Query monitor before it is saved, and copy the
+ * source's interval so the dependent's statistics use the same cadence.
+ * @param {object} monitor Dependent monitor bean
+ * @returns {Promise<object>} The source monitor
+ * @throws {Error} When the source is missing, foreign, unsupported or the monitor itself
+ */
+async function validateSharedSource(monitor) {
+    const sourceId = Number(monitor.getConfigValue("sourceMonitorId"));
+    if (!Number.isInteger(sourceId) || sourceId <= 0) {
+        throw new Error("Source monitor is required.");
+    }
+    if (monitor.id && Number(monitor.id) === sourceId) {
+        throw new Error("A monitor cannot use itself as its source.");
+    }
+
+    const source = await R.findOne("monitor", " id = ? ", [sourceId]);
+    if (!source || String(source.user_id) !== String(monitor.user_id)) {
+        throw new Error("Source monitor not found.");
+    }
+    if (!SOURCE_TYPES.includes(source.type)) {
+        throw new Error("Source monitor must be an HTTP(s), HTTP(s) - Keyword or HTTP(s) - Json Query monitor.");
+    }
+
+    if (!monitor.jsonPath) {
+        throw new Error("Json Query Expression is required.");
+    }
+    if (!monitor.jsonPathOperator) {
+        throw new Error("Condition is required.");
+    }
+    if (monitor.expectedValue === undefined || monitor.expectedValue === null || monitor.expectedValue === "") {
+        throw new Error("Expected Value is required.");
+    }
+
+    monitor.setConfigValue("sourceMonitorId", sourceId);
+    monitor.interval = source.interval;
+    monitor.retryInterval = source.interval;
+    monitor.retry_only_on_status_code_failure = false;
+    return source;
+}
+
+/**
+ * Explain why no cycle arrived from the source, or report maintenance.
+ * @param {object} monitor Dependent monitor
+ * @param {object} bean Heartbeat being built
+ * @param {number} waitedMs How long the dependent waited
+ * @param {Function} isUnderMaintenance Monitor.isUnderMaintenance
+ * @returns {Promise<void>}
+ * @throws {SharedSourceError} Always, unless the source is under maintenance
+ */
+async function explainMissingCycle(monitor, bean, waitedMs, isUnderMaintenance) {
+    const sourceId = Number(monitor.getConfigValue("sourceMonitorId"));
+    const source = sourceId ? await R.findOne("monitor", " id = ? ", [sourceId]) : null;
+
+    if (!source || String(source.user_id) !== String(monitor.user_id)) {
+        throw new SharedSourceError("Source monitor not found");
+    }
+    if (!SOURCE_TYPES.includes(source.type)) {
+        throw new SharedSourceError(`Source monitor #${sourceId} is not an HTTP(s), keyword or JSON Query monitor`);
+    }
+    if (await isUnderMaintenance(sourceId)) {
+        bean.status = MAINTENANCE;
+        bean.msg = `Source monitor #${sourceId} is under maintenance`;
+        return;
+    }
+    if (!source.active) {
+        throw new SharedSourceError(`Source monitor #${sourceId} is paused`);
+    }
+    throw new SharedSourceError(`No response from source monitor #${sourceId} within ${Math.round(waitedMs / 1000)}s`);
+}
+
+/**
+ * Evaluate one source cycle for a dependent and fill in the heartbeat.
+ * @param {object} monitor Dependent monitor (jsonPath, jsonPathOperator, expectedValue)
+ * @param {object} bean Heartbeat being built
+ * @param {object} cycle Cycle handed over by dispatch()
+ * @param {Function} evaluateJsonQuery JSONata evaluation shared with json-query monitors
+ * @returns {Promise<void>}
+ * @throws {Error} When the source failed, the body is not JSON or the query does not pass
+ */
+async function evaluateSharedCycle(monitor, bean, cycle, evaluateJsonQuery) {
+    if (cycle.maintenance) {
+        bean.status = MAINTENANCE;
+        bean.msg = `Source monitor #${cycle.sourceId} is under maintenance`;
+        return;
+    }
+
+    if (!cycle.ok) {
+        throw new SharedSourceError(`Source request failed: ${cycle.errorMessage}`);
+    }
+
+    bean.ping = cycle.ping;
+
+    // Parse the raw text ourselves: evaluateJsonQuery silently falls back to a string for invalid JSON
+    let body = cycle.rawBody;
+    if (typeof body !== "string") {
+        if (cycle.data !== null && typeof cycle.data === "object" && !Buffer.isBuffer(cycle.data)) {
+            body = JSON.stringify(cycle.data);
+        } else {
+            body = undefined;
+        }
+    }
+    try {
+        JSON.parse(body);
+    } catch {
+        throw new SharedSourceError(`Shared response is not valid JSON (HTTP ${cycle.statusCode})`);
+    }
+
+    const { status, response } = await evaluateJsonQuery(
+        body,
+        monitor.jsonPath,
+        monitor.jsonPathOperator,
+        monitor.expectedValue
+    );
+
+    if (status) {
+        bean.status = UP;
+        bean.msg = `JSON query passes (comparing ${response} ${monitor.jsonPathOperator} ${monitor.expectedValue})`;
+    } else {
+        throw new Error(
+            `JSON query does not pass (comparing ${response} ${monitor.jsonPathOperator} ${monitor.expectedValue})`
+        );
+    }
+}
+
+module.exports = {
+    SHARED_TYPE,
+    SOURCE_TYPES,
+    SharedSourceError,
+    watchdog,
+    subscribe,
+    unsubscribe,
+    subscriberCount,
+    dispatch,
+    errorKindOf,
+    watchdogMs,
+    validateSharedSource,
+    explainMissingCycle,
+    evaluateSharedCycle,
+};

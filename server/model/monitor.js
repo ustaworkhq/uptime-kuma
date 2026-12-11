@@ -67,6 +67,7 @@ const { promisify } = require("node:util");
 const brotliCompress = promisify(zlib.brotliCompress);
 const DomainExpiry = require("./domain_expiry");
 const { monitorConfigSchema } = require("../types");
+const SharedResponse = require("../shared-response");
 
 const rootCertificates = rootCertificatesFingerprints();
 
@@ -499,6 +500,13 @@ class Monitor extends BeanModel {
         const beat = async () => {
             let beatInterval = this.interval;
 
+            // Take the newest source cycle first, so every path consumes it exactly once
+            let sharedCycle = null;
+            if (this.type === SharedResponse.SHARED_TYPE) {
+                sharedCycle = this.sharedCycle;
+                this.sharedCycle = null;
+            }
+
             if (!beatInterval) {
                 beatInterval = 1;
             }
@@ -539,10 +547,31 @@ class Monitor extends BeanModel {
                 this.timeout = this.interval * 0.8;
             }
 
+            // HTTP(s), keyword and JSON Query monitors share each cycle with json-query-shared dependents
+            const isSharedSource = SharedResponse.SOURCE_TYPES.includes(this.type);
+            const sourceTiming = { interval: this.interval, retryInterval: this.retryInterval, timeout: this.timeout };
+            let sourceCycle = null;
+            let rawBody;
+
             try {
                 if (await Monitor.isUnderMaintenance(this.id)) {
                     bean.msg = "Monitor under maintenance";
                     bean.status = MAINTENANCE;
+                    if (isSharedSource) {
+                        sourceCycle = { ...sourceTiming, maintenance: true, ok: false };
+                    }
+                } else if (this.type === SharedResponse.SHARED_TYPE) {
+                    // Never makes a request: evaluates the newest cycle handed over by the source
+                    if (sharedCycle) {
+                        await SharedResponse.evaluateSharedCycle(this, bean, sharedCycle, evaluateJsonQuery);
+                    } else {
+                        await SharedResponse.explainMissingCycle(
+                            this,
+                            bean,
+                            this.sharedWatchdogMs ?? 0,
+                            Monitor.isUnderMaintenance
+                        );
+                    }
                 } else if (this.type === "http" || this.type === "keyword" || this.type === "json-query") {
                     // Do not do any queries/high loading things before the "bean.ping"
                     let startTime = dayjs().valueOf();
@@ -645,6 +674,14 @@ class Monitor extends BeanModel {
                             return checkStatusCode(status, this.getAcceptedStatuscodes());
                         },
                         signal: axiosAbortSignal((this.timeout + 10) * 1000),
+                        // Keep the raw body for shared dependents, then apply Axios' usual parsing
+                        transformResponse: [
+                            (data) => {
+                                rawBody = data;
+                                return data;
+                            },
+                            ...axios.defaults.transformResponse,
+                        ],
                     };
 
                     if (bodyValue) {
@@ -717,6 +754,16 @@ class Monitor extends BeanModel {
 
                     bean.msg = `${res.status} - ${res.statusText}`;
                     bean.ping = dayjs().valueOf() - startTime;
+
+                    sourceCycle = {
+                        ...sourceTiming,
+                        ok: true,
+                        time: bean.time,
+                        statusCode: res.status,
+                        rawBody,
+                        data: res.data,
+                        ping: bean.ping,
+                    };
 
                     // in the frontend, the save response is only shown if the saveErrorResponse is set
                     if (this.getSaveResponse() && this.getSaveErrorResponse()) {
@@ -977,6 +1024,23 @@ class Monitor extends BeanModel {
                     bean.msg = error.message;
                 }
 
+                // The request itself failed (a keyword/JSON check failure still shares the response)
+                if (isSharedSource && !sourceCycle) {
+                    sourceCycle = {
+                        ...sourceTiming,
+                        ok: false,
+                        time: bean.time,
+                        statusCode: error?.response?.status,
+                        errorKind: SharedResponse.errorKindOf(error),
+                        errorMessage: bean.msg,
+                    };
+                }
+
+                // A failed source or an invalid shared body is never UP, even in upside-down mode
+                if (error?.sharedSourceFailure) {
+                    bean.status = DOWN;
+                }
+
                 if (this.getSaveErrorResponse() && error?.response?.data !== undefined) {
                     await this.saveResponseData(bean, error.response.data);
                 }
@@ -1015,6 +1079,10 @@ class Monitor extends BeanModel {
             }
 
             bean.retries = retries;
+
+            if (sourceCycle) {
+                SharedResponse.dispatch(this.id, sourceCycle);
+            }
 
             log.debug("monitor", `[${this.name}] Check isImportant`);
             let isImportant = Monitor.isImportantBeat(isFirstBeat, previousBeat?.status, bean.status);
@@ -1147,9 +1215,15 @@ class Monitor extends BeanModel {
 
                 let intervalRemainingMs = Math.max(1, beatInterval * 1000 - dayjs().diff(dayjs.utc(bean.time)));
 
+                if (this.type === SharedResponse.SHARED_TYPE) {
+                    // The next cycle of the source triggers the next beat; this is only the watchdog
+                    this.sharedWatchdogMs = SharedResponse.watchdogMs(this.sharedSourceTiming);
+                    intervalRemainingMs = this.sharedWatchdogMs;
+                }
+
                 log.debug("monitor", `[${this.name}] Next heartbeat in: ${intervalRemainingMs}ms`);
 
-                scheduleHeartbeat(safeBeat, intervalRemainingMs);
+                scheduleHeartbeat(nextBeat, intervalRemainingMs);
             } else {
                 log.info("monitor", `[${this.name}] isStop = true, no next check.`);
             }
@@ -1169,19 +1243,75 @@ class Monitor extends BeanModel {
 
                 if (!this.isStop) {
                     log.info("monitor", "Try to restart the monitor");
-                    scheduleHeartbeat(safeBeat, this.interval * 1000);
+                    scheduleHeartbeat(nextBeat, this.interval * 1000);
                 }
             }
         };
+
+        let nextBeat = safeBeat;
 
         // Delay Push Type
         if (this.type === "push") {
             scheduleHeartbeat(() => {
                 safeBeat();
             }, this.interval * 1000);
+        } else if (this.type === SharedResponse.SHARED_TYPE) {
+            nextBeat = await this.startSharedDependent(safeBeat, scheduleHeartbeat);
         } else {
             safeBeat();
         }
+    }
+
+    /**
+     * Subscribe a json-query-shared monitor to its source. Each source cycle runs one beat;
+     * a cycle that arrives during a beat is kept (newest only) and evaluated right after it.
+     * Until the first cycle, a watchdog with twice the usual wait covers a silent source.
+     * @param {Function} safeBeat Runs one beat
+     * @param {Function} scheduleHeartbeat Schedules a callback
+     * @returns {Promise<Function>} The function that runs the next beat
+     */
+    async startSharedDependent(safeBeat, scheduleHeartbeat) {
+        const sourceId = Number(this.getConfigValue("sourceMonitorId"));
+        const source = sourceId ? await R.findOne("monitor", " id = ? ", [sourceId]) : null;
+        this.sharedSourceTiming = source
+            ? { interval: source.interval, retryInterval: source.retryInterval, timeout: source.timeout }
+            : { interval: this.interval, retryInterval: this.retryInterval, timeout: this.timeout };
+        this.sharedCycle = null;
+
+        let running = false;
+        const runSharedBeat = async () => {
+            if (running || this.isStop) {
+                return;
+            }
+            running = true;
+            try {
+                do {
+                    clearTimeout(this.heartbeatInterval);
+                    await safeBeat();
+                } while (this.sharedCycle && !this.isStop);
+            } finally {
+                running = false;
+            }
+        };
+
+        this.sharedHandler = (cycle) => {
+            if (this.isStop) {
+                return;
+            }
+            this.sharedCycle = cycle;
+            this.sharedSourceTiming = {
+                interval: cycle.interval,
+                retryInterval: cycle.retryInterval,
+                timeout: cycle.timeout,
+            };
+            runSharedBeat();
+        };
+        this.sharedSourceId = sourceId;
+        SharedResponse.subscribe(sourceId, this.id, this.sharedHandler);
+
+        this.sharedWatchdogMs = SharedResponse.watchdogMs(this.sharedSourceTiming) * 2;
+        scheduleHeartbeat(runSharedBeat, this.sharedWatchdogMs);
+        return runSharedBeat;
     }
 
     /**
@@ -1283,6 +1413,11 @@ class Monitor extends BeanModel {
         clearTimeout(this.heartbeatInterval);
         this.nextHeartbeat = null;
         this.isStop = true;
+
+        if (this.sharedHandler) {
+            SharedResponse.unsubscribe(this.sharedSourceId, this.id, this.sharedHandler);
+            this.sharedHandler = null;
+        }
 
         this.prometheus?.remove();
     }
