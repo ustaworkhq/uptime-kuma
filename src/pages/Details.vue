@@ -557,7 +557,11 @@ export default {
             if (!this.monitor) {
                 return 0;
             }
-            return Object.values(this.$root.monitorList).filter((m) => m.sourceMonitorId === this.monitor.id).length;
+            return Object.values(this.$root.monitorList).filter(
+                (m) =>
+                    m.type === "json-query-shared" &&
+                    (m.sourceMonitorId ?? m.config?.sourceMonitorId) === this.monitor.id
+            ).length;
         },
 
         /**

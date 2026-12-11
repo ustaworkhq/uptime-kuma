@@ -8,10 +8,16 @@ import { login, restoreSqliteSnapshot, screenshot } from "../util-test";
  * @param {string} sourceName Name of the source monitor
  * @param {string} jsonPath JSON Query expression
  * @param {string} expectedValue Expected value
+ * @param {boolean} inApp Open the form through the app's link instead of loading the page
  * @returns {Promise<void>}
  */
-async function addDependent(page, name, sourceName, jsonPath, expectedValue) {
-    await page.goto("./add");
+async function addDependent(page, name, sourceName, jsonPath, expectedValue, inApp = false) {
+    if (inApp) {
+        await page.getByRole("link", { name: "Add New Monitor" }).click();
+        await page.waitForURL(/\/add$/);
+    } else {
+        await page.goto("./add");
+    }
     await page.getByTestId("monitor-type-select").selectOption("json-query-shared");
     await page.getByTestId("friendly-name-input").fill(name);
     await page.locator("#sourceMonitor").selectOption({ label: sourceName });
@@ -27,7 +33,7 @@ test.describe("Shared JSON Query monitor", () => {
         await restoreSqliteSnapshot(page);
     });
 
-    test("creates and edits dependents of one source and warns before the source is deleted", async ({
+    test("creates and edits dependents of one source and counts them all in the source's delete warning without a page load", async ({
         page,
     }, testInfo) => {
         const sourceName = "Shared Source";
@@ -42,7 +48,6 @@ test.describe("Shared JSON Query monitor", () => {
         await page.waitForURL(/\/dashboard\/\d+/);
         const sourceId = page.url().split("/").pop();
 
-        // The form takes the interval from the source and hides the request settings
         await page.goto("./add");
         await page.getByTestId("monitor-type-select").selectOption("json-query-shared");
         await page.locator("#sourceMonitor").selectOption({ label: sourceName });
@@ -60,7 +65,6 @@ test.describe("Shared JSON Query monitor", () => {
 
         await addDependent(page, "Cache Check", sourceName, "cache", "up");
 
-        // Each dependent keeps its own settings
         await page.goto("./edit/" + databaseId);
         await expect(page.locator("#sourceMonitor option:checked")).toHaveText(sourceName);
         await expect(page.locator("#jsonPath")).toHaveValue("db");
@@ -68,16 +72,17 @@ test.describe("Shared JSON Query monitor", () => {
         await page.getByTestId("save-button").click();
         await expect(page.locator(".Vue-Toastification__toast").first()).toContainText("Saved");
 
-        await page.goto("./dashboard/" + databaseId);
-        await expect(page.locator(".url")).toContainText("ok");
+        await addDependent(page, "Queue Check", sourceName, "queue", "up", true);
 
-        // The source link opens the source, whose delete dialog counts both dependents
         await page.locator(".url a.source-monitor").click();
         await page.waitForURL(`/dashboard/${sourceId}`);
         await page.getByRole("button", { name: "Delete" }).click();
         await expect(page.locator(".modal.show")).toContainText(
-            "2 monitors use this monitor as their source and will go DOWN."
+            "3 monitors use this monitor as their source and will go DOWN."
         );
         await screenshot(testInfo, page);
+
+        await page.goto("./dashboard/" + databaseId);
+        await expect(page.locator(".url")).toContainText("ok");
     });
 });

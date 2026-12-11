@@ -30,7 +30,11 @@ async function createMonitor(page, name, type = "http") {
  * @returns {Promise<void>}
  */
 async function confirmDialog(page) {
-    await page.locator(".modal.show").getByRole("button", { name: "Yes", exact: true }).click();
+    const dialog = page.locator(".modal.show");
+    // Bootstrap ignores the dismiss until the opening transition has finished and focused the dialog
+    await expect(dialog).toBeFocused();
+    await dialog.getByRole("button", { name: "Yes", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
 }
 
 test.describe("Monitor details", () => {

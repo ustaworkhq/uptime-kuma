@@ -241,7 +241,6 @@ async function evaluateSharedCycle(monitor, bean, cycle, evaluateJsonQuery) {
 
     bean.ping = cycle.ping;
 
-    // Parse the raw text ourselves: evaluateJsonQuery silently falls back to a string for invalid JSON
     let body = cycle.rawBody;
     if (typeof body !== "string") {
         if (cycle.data !== null && typeof cycle.data === "object" && !Buffer.isBuffer(cycle.data)) {

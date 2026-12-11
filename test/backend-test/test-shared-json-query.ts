@@ -310,7 +310,6 @@ describe("Shared JSON Query monitors", () => {
         await R.store(notification);
         notificationId = notification.id;
 
-        // Important beats refresh the maintenance list through the server instance
         UptimeKumaServer.getInstance();
     });
 

@@ -954,7 +954,6 @@
                                 </div>
                             </template>
 
-                            <!-- Source monitor of a shared JSON Query monitor -->
                             <div v-if="isSharedJsonQuery" class="my-3">
                                 <label for="sourceMonitor" class="form-label">{{ $t("Source Monitor") }}</label>
                                 <select
@@ -976,7 +975,7 @@
                             </div>
 
                             <!-- Json Query -->
-                            <!-- For Json Query / SNMP / shared JSON Query -->
+                            <!-- For Json Query / SNMP -->
                             <div
                                 v-if="monitor.type === 'json-query' || monitor.type === 'snmp' || isSharedJsonQuery"
                                 class="my-3"
@@ -3773,7 +3772,6 @@ message HealthCheckResponse {
             this.init();
         },
 
-        // A shared JSON Query monitor runs on its source's cadence
         sharedSourceInterval(interval) {
             if (interval) {
                 this.monitor.interval = interval;
@@ -3933,7 +3931,6 @@ message HealthCheckResponse {
                 this.monitor.snmpVersion = "2c";
             }
 
-            // Preselect a source for a shared JSON Query monitor
             if (newType === "json-query-shared" && !this.monitor.config?.sourceMonitorId) {
                 this.monitor.config = { ...this.monitor.config };
                 this.monitor.config.sourceMonitorId = this.sharedSourceOptions[0]?.id;
