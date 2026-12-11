@@ -956,7 +956,9 @@
 
                             <!-- Source monitor of a shared JSON Query monitor -->
                             <div v-if="isSharedJsonQuery" class="my-3">
-                                <label for="sourceMonitor" class="form-label">{{ $t("sharedResponseSourceMonitor") }}</label>
+                                <label for="sourceMonitor" class="form-label">
+                                    {{ $t("sharedResponseSourceMonitor") }}
+                                </label>
                                 <select
                                     id="sourceMonitor"
                                     v-model.number="monitor.config.sourceMonitorId"

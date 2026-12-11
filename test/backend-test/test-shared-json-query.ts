@@ -785,14 +785,26 @@ describe("Shared JSON Query monitors", () => {
             const timing = { interval: 3600, retryInterval: 3600, timeout: 2 };
 
             // Three cycles arrive back to back: the second, a brief failure, lands while the first is evaluated
-            SharedResponse.dispatch(source.id, { ...timing, ok: true, statusCode: 200, rawBody: '{"db":"up"}', ping: 1 });
+            SharedResponse.dispatch(source.id, {
+                ...timing,
+                ok: true,
+                statusCode: 200,
+                rawBody: '{"db":"up"}',
+                ping: 1,
+            });
             SharedResponse.dispatch(source.id, {
                 ...timing,
                 ok: false,
                 errorKind: "timeout",
                 errorMessage: "timeout of 2000ms exceeded",
             });
-            SharedResponse.dispatch(source.id, { ...timing, ok: true, statusCode: 200, rawBody: '{"db":"up"}', ping: 3 });
+            SharedResponse.dispatch(source.id, {
+                ...timing,
+                ok: true,
+                statusCode: 200,
+                rawBody: '{"db":"up"}',
+                ping: 3,
+            });
             await waitForBeats(db.id, 3);
             await sleep(300);
 
