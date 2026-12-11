@@ -1781,10 +1781,10 @@
     "trigvDefaultChannel": "общ",
     "trigvChannelHelp": "Въведете слъг на вашия канал (до 120 знака). Оставете празно, за да използвате общ.",
     "trigvApiKeyDocs": "Документация за Trigv API ключ",
-    "Shared Response": "Споделен отговор",
-    "Source Monitor": "Монитор източник",
+    "sharedResponse": "Споделен отговор",
+    "sharedResponseSourceMonitor": "Монитор източник",
     "sharedResponseDescription": "Този монитор не изпраща собствена заявка. Той оценява всеки отговор на избрания HTTP(s) монитор.",
-    "noSharedSourceMonitor": "Първо създайте HTTP(s) монитор, който да служи като източник.",
-    "sharedIntervalDescription": "Честотата се взема от монитора източник и може да се промени само там.",
-    "deleteSharedSourceWarning": "Един монитор използва този монитор като източник и ще премине в състояние DOWN. | {count} монитора използват този монитор като източник и ще преминат в състояние DOWN."
+    "sharedResponseNoSourceMonitor": "Първо създайте HTTP(s) монитор, който да служи като източник.",
+    "sharedResponseIntervalDescription": "Честотата се взема от монитора източник и може да се промени само там.",
+    "sharedResponseDeleteSourceWarning": "Един монитор използва този монитор като източник и ще премине в състояние DOWN. | {count} монитора използват този монитор като източник и ще преминат в състояние DOWN."
 }

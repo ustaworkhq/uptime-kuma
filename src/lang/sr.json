@@ -1142,10 +1142,10 @@
     "Show Clickable Link": "Прикажи везе које се могу кликнути",
     "Reverse Proxy": "Повратни прокси",
     "Coming Soon": "Стиже ускоро",
-    "Shared Response": "Дељени одговор",
-    "Source Monitor": "Изворни монитор",
+    "sharedResponse": "Дељени одговор",
+    "sharedResponseSourceMonitor": "Изворни монитор",
     "sharedResponseDescription": "Овај монитор не шаље сопствени захтев. Он процењује сваки одговор изабраног HTTP(s) монитора.",
-    "noSharedSourceMonitor": "Прво направите HTTP(s) монитор који ће служити као извор.",
-    "sharedIntervalDescription": "Интервал се преузима из изворног монитора и може се променити само тамо.",
-    "deleteSharedSourceWarning": "Један монитор користи овај монитор као извор и прећи ће у стање DOWN. | Број монитора који користе овај монитор као извор и прећи ће у стање DOWN: {count}."
+    "sharedResponseNoSourceMonitor": "Прво направите HTTP(s) монитор који ће служити као извор.",
+    "sharedResponseIntervalDescription": "Интервал се преузима из изворног монитора и може се променити само тамо.",
+    "sharedResponseDeleteSourceWarning": "Један монитор користи овај монитор као извор и прећи ће у стање DOWN. | Број монитора који користе овај монитор као извор и прећи ће у стање DOWN: {count}."
 }

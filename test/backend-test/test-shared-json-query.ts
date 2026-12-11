@@ -310,6 +310,7 @@ describe("Shared JSON Query monitors", () => {
         await R.store(notification);
         notificationId = notification.id;
 
+        // Important beats refresh the maintenance list through the server instance
         UptimeKumaServer.getInstance();
     });
 
@@ -327,6 +328,7 @@ describe("Shared JSON Query monitors", () => {
         fixture.onRequest = null;
         notifications.hits = [];
         SharedResponse.watchdog.graceMs = 10 * 1000;
+        SharedResponse.cycleQueue.maxLength = 50;
         respondWith(200, { status: "ok", db: "up", cache: "down", queue: 3 });
     });
 
@@ -776,41 +778,54 @@ describe("Shared JSON Query monitors", () => {
             assert.strictEqual(SharedResponse.subscriberCount(99901), 0);
         });
 
-        test("startSharedDependent() evaluates only the newest cycle that arrives during a running beat", async () => {
+        test("startSharedDependent() evaluates every cycle that arrives during a running beat, in order", async () => {
             const source = await createSource();
             const db = await createDependent(source.id, "db", "up");
             await startMonitor(db.id);
             const timing = { interval: 3600, retryInterval: 3600, timeout: 2 };
 
+            // Three cycles arrive back to back: the second, a brief failure, lands while the first is evaluated
+            SharedResponse.dispatch(source.id, { ...timing, ok: true, statusCode: 200, rawBody: '{"db":"up"}', ping: 1 });
             SharedResponse.dispatch(source.id, {
                 ...timing,
-                ok: true,
-                statusCode: 200,
-                rawBody: '{"db":"up"}',
-                ping: 1,
+                ok: false,
+                errorKind: "timeout",
+                errorMessage: "timeout of 2000ms exceeded",
             });
-            SharedResponse.dispatch(source.id, {
-                ...timing,
-                ok: true,
-                statusCode: 200,
-                rawBody: '{"db":"skipped"}',
-                ping: 2,
-            });
-            SharedResponse.dispatch(source.id, {
-                ...timing,
-                ok: true,
-                statusCode: 200,
-                rawBody: '{"db":"newest"}',
-                ping: 3,
-            });
-            await waitForBeats(db.id, 2);
+            SharedResponse.dispatch(source.id, { ...timing, ok: true, statusCode: 200, rawBody: '{"db":"up"}', ping: 3 });
+            await waitForBeats(db.id, 3);
             await sleep(300);
 
             const beats = await beatsOf(db.id);
-            assert.strictEqual(beats.length, 2, "the middle cycle is replaced by the newest one");
-            assert.strictEqual(beats[0].status, UP);
-            assert.strictEqual(beats[1].status, DOWN);
-            assert.match(beats[1].msg, /newest/);
+            assert.deepStrictEqual(
+                beats.map((beat: any) => beat.status),
+                [UP, DOWN, UP],
+                "the brief failure between two successes is kept in history"
+            );
+            assert.match(beats[1].msg, /timeout of 2000ms exceeded/);
+            await waitFor(() => notifications.hits.length >= 2, "DOWN and recovery notifications");
+            assert.deepStrictEqual(notifications.hits, [
+                { monitorId: db.id, status: DOWN },
+                { monitorId: db.id, status: UP },
+            ]);
+        });
+
+        test("enqueueCycle() keeps waiting cycles in order and drops the oldest only beyond the limit", () => {
+            SharedResponse.cycleQueue.maxLength = 2;
+            const queue: any[] = [];
+
+            SharedResponse.enqueueCycle(queue, { cycleId: 1 }, "dep");
+            SharedResponse.enqueueCycle(queue, { cycleId: 2 }, "dep");
+            assert.deepStrictEqual(
+                queue.map((cycle) => cycle.cycleId),
+                [1, 2]
+            );
+
+            SharedResponse.enqueueCycle(queue, { cycleId: 3 }, "dep");
+            assert.deepStrictEqual(
+                queue.map((cycle) => cycle.cycleId),
+                [2, 3]
+            );
         });
 
         test("validateSharedSource() rejects a missing, foreign, non-HTTP or self source", async () => {

@@ -629,10 +629,10 @@
     "Issuer:": "Izdajatelj:",
     "Fingerprint:": "Prstni odtis:",
     "No Proxy": "Ni proxy-ja",
-    "Shared Response": "Deljeni odziv",
-    "Source Monitor": "Izvorni monitor",
+    "sharedResponse": "Deljeni odziv",
+    "sharedResponseSourceMonitor": "Izvorni monitor",
     "sharedResponseDescription": "Ta monitor ne pošilja lastne zahteve. Ovrednoti vsak odziv izbranega monitorja HTTP(s).",
-    "noSharedSourceMonitor": "Najprej ustvarite monitor HTTP(s), ki bo služil kot vir.",
-    "sharedIntervalDescription": "Interval se prevzame iz izvornega monitorja in ga je mogoče spremeniti samo tam.",
-    "deleteSharedSourceWarning": "En monitor uporablja ta monitor kot vir in bo prešel v stanje DOWN. | Število monitorjev, ki uporabljajo ta monitor kot vir in bodo prešli v stanje DOWN: {count}."
+    "sharedResponseNoSourceMonitor": "Najprej ustvarite monitor HTTP(s), ki bo služil kot vir.",
+    "sharedResponseIntervalDescription": "Interval se prevzame iz izvornega monitorja in ga je mogoče spremeniti samo tam.",
+    "sharedResponseDeleteSourceWarning": "En monitor uporablja ta monitor kot vir in bo prešel v stanje DOWN. | Število monitorjev, ki uporabljajo ta monitor kot vir in bodo prešli v stanje DOWN: {count}."
 }

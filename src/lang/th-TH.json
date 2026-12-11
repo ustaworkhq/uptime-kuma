@@ -1125,10 +1125,10 @@
     "Certificate Chain:": "ลำดับชั้นของใบรับรอง:",
     "Examples:": "ตัวอย่าง: {0}",
     "Clone Maintenance": "บำรุงรักษาClone",
-    "Shared Response": "การตอบกลับที่ใช้ร่วมกัน",
-    "Source Monitor": "มอนิเตอร์ต้นทาง",
+    "sharedResponse": "การตอบกลับที่ใช้ร่วมกัน",
+    "sharedResponseSourceMonitor": "มอนิเตอร์ต้นทาง",
     "sharedResponseDescription": "มอนิเตอร์นี้ไม่ส่งคำขอของตัวเอง แต่จะประเมินทุกการตอบกลับของมอนิเตอร์ HTTP(s) ที่เลือก",
-    "noSharedSourceMonitor": "สร้างมอนิเตอร์ HTTP(s) ก่อนเพื่อใช้เป็นต้นทาง",
-    "sharedIntervalDescription": "ระยะเวลาระหว่างการทดสอบมาจากมอนิเตอร์ต้นทางและเปลี่ยนได้ที่นั่นเท่านั้น",
-    "deleteSharedSourceWarning": "มีมอนิเตอร์ 1 ตัวใช้มอนิเตอร์นี้เป็นต้นทางและจะกลายเป็น DOWN | มีมอนิเตอร์ {count} ตัวใช้มอนิเตอร์นี้เป็นต้นทางและจะกลายเป็น DOWN"
+    "sharedResponseNoSourceMonitor": "สร้างมอนิเตอร์ HTTP(s) ก่อนเพื่อใช้เป็นต้นทาง",
+    "sharedResponseIntervalDescription": "ระยะเวลาระหว่างการทดสอบมาจากมอนิเตอร์ต้นทางและเปลี่ยนได้ที่นั่นเท่านั้น",
+    "sharedResponseDeleteSourceWarning": "มีมอนิเตอร์ 1 ตัวใช้มอนิเตอร์นี้เป็นต้นทางและจะกลายเป็น DOWN | มีมอนิเตอร์ {count} ตัวใช้มอนิเตอร์นี้เป็นต้นทางและจะกลายเป็น DOWN"
 }

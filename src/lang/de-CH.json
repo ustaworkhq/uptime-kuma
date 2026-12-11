@@ -1288,10 +1288,10 @@
     "wsCodeDescription": "Für mehr Informationen über die verfügbaren Statuscodes siehe {rfc6455}",
     "Subprotocol(s)": "Unterprotokoll(e)",
     "hostnameCannotBeIP": "Der DNS-Hostname darf keine IP-Adresse sein. Resolver-Feld verwenden?",
-    "Shared Response": "Geteilte Antwort",
-    "Source Monitor": "Quellüberwachung",
+    "sharedResponse": "Geteilte Antwort",
+    "sharedResponseSourceMonitor": "Quellüberwachung",
     "sharedResponseDescription": "Diese Überwachung sendet keine eigene Anfrage. Sie wertet jede Antwort der ausgewählten HTTP(s)-Überwachung aus.",
-    "noSharedSourceMonitor": "Zuerst eine HTTP(s)-Überwachung erstellen, die als Quelle dient.",
-    "sharedIntervalDescription": "Das Prüfintervall wird von der Quellüberwachung übernommen und kann nur dort geändert werden.",
-    "deleteSharedSourceWarning": "Eine Überwachung verwendet diese Überwachung als Quelle und wird DOWN. | {count} Überwachungen verwenden diese Überwachung als Quelle und werden DOWN."
+    "sharedResponseNoSourceMonitor": "Zuerst eine HTTP(s)-Überwachung erstellen, die als Quelle dient.",
+    "sharedResponseIntervalDescription": "Das Prüfintervall wird von der Quellüberwachung übernommen und kann nur dort geändert werden.",
+    "sharedResponseDeleteSourceWarning": "Eine Überwachung verwendet diese Überwachung als Quelle und wird DOWN. | {count} Überwachungen verwenden diese Überwachung als Quelle und werden DOWN."
 }

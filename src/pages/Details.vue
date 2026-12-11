@@ -73,7 +73,7 @@
                     <span class="keyword">{{ monitor.expectedValue }}</span>
                 </span>
                 <span v-if="monitor.type === 'json-query-shared'">
-                    <span>{{ $t("Source Monitor") }}:</span>
+                    <span>{{ $t("sharedResponseSourceMonitor") }}:</span>
                     <router-link v-if="sharedSourceId" :to="'/dashboard/' + sharedSourceId" class="source-monitor">
                         {{ sharedSourceName }}
                     </router-link>
@@ -423,7 +423,7 @@
                 <div v-else>
                     {{ $t("deleteMonitorMsg") }}
                     <div v-if="sharedDependentCount > 0" class="mt-2 text-warning">
-                        {{ $t("deleteSharedSourceWarning", sharedDependentCount) }}
+                        {{ $t("sharedResponseDeleteSourceWarning", sharedDependentCount) }}
                     </div>
                 </div>
             </Confirm>

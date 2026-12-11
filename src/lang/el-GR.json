@@ -818,10 +818,10 @@
     "minutes": "{n} λεπτά| {n} λεπτά",
     "ignoreSecWebsocketAcceptHeaderDescription": "Επιτρέπει στον διακομιστή να μην απαντήσει με την κεφαλίδα Sec-WebSocket-Accept, εάν η αναβάθμιση σε WebSocket ολοκληρωθεί με επιτυχία.",
     "oracledbConnectionString": "Βάση Δεδομένων Oracle: {connectionString}",
-    "Shared Response": "Κοινόχρηστη απόκριση",
-    "Source Monitor": "Επόπτης προέλευσης",
+    "sharedResponse": "Κοινόχρηστη απόκριση",
+    "sharedResponseSourceMonitor": "Επόπτης προέλευσης",
     "sharedResponseDescription": "Αυτός ο επόπτης δεν στέλνει δικό του αίτημα. Αξιολογεί κάθε απόκριση του επιλεγμένου επόπτη HTTP(s).",
-    "noSharedSourceMonitor": "Δημιουργήστε πρώτα έναν επόπτη HTTP(s) για χρήση ως προέλευση.",
-    "sharedIntervalDescription": "Το διάστημα προέρχεται από τον επόπτη προέλευσης και μπορεί να αλλάξει μόνο εκεί.",
-    "deleteSharedSourceWarning": "Ένας επόπτης χρησιμοποιεί αυτόν τον επόπτη ως προέλευση και θα γίνει DOWN. | {count} επόπτες χρησιμοποιούν αυτόν τον επόπτη ως προέλευση και θα γίνουν DOWN."
+    "sharedResponseNoSourceMonitor": "Δημιουργήστε πρώτα έναν επόπτη HTTP(s) για χρήση ως προέλευση.",
+    "sharedResponseIntervalDescription": "Το διάστημα προέρχεται από τον επόπτη προέλευσης και μπορεί να αλλάξει μόνο εκεί.",
+    "sharedResponseDeleteSourceWarning": "Ένας επόπτης χρησιμοποιεί αυτόν τον επόπτη ως προέλευση και θα γίνει DOWN. | {count} επόπτες χρησιμοποιούν αυτόν τον επόπτη ως προέλευση και θα γίνουν DOWN."
 }

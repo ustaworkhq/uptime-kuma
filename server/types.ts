@@ -5,6 +5,7 @@ import { z } from "zod";
  */
 export const monitorConfigSchema = z.object({
     systemServiceName: z.string().max(255).optional(),
+    // Source monitor of a json-query-shared monitor
     sourceMonitorId: z.number().int().positive().nullable().optional(),
 });
 

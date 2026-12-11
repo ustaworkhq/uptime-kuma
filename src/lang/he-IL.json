@@ -777,10 +777,10 @@
     "filterActive": "פעיל",
     "Expected Value": "ערך צפוי",
     "Json Query": "שאילתת Json",
-    "Shared Response": "תגובה משותפת",
-    "Source Monitor": "מוניטור מקור",
+    "sharedResponse": "תגובה משותפת",
+    "sharedResponseSourceMonitor": "מוניטור מקור",
     "sharedResponseDescription": "מוניטור זה אינו שולח בקשה משלו. הוא מעריך כל תגובה של מוניטור ה-HTTP(s) שנבחר.",
-    "noSharedSourceMonitor": "יש ליצור קודם מוניטור HTTP(s) כדי להשתמש בו כמקור.",
-    "sharedIntervalDescription": "המרווח נלקח ממוניטור המקור וניתן לשנות אותו רק שם.",
-    "deleteSharedSourceWarning": "מוניטור אחד משתמש במוניטור זה כמקור ויעבור למצב DOWN. | {count} מוניטורים משתמשים במוניטור זה כמקור ויעברו למצב DOWN."
+    "sharedResponseNoSourceMonitor": "יש ליצור קודם מוניטור HTTP(s) כדי להשתמש בו כמקור.",
+    "sharedResponseIntervalDescription": "המרווח נלקח ממוניטור המקור וניתן לשנות אותו רק שם.",
+    "sharedResponseDeleteSourceWarning": "מוניטור אחד משתמש במוניטור זה כמקור ויעבור למצב DOWN. | {count} מוניטורים משתמשים במוניטור זה כמקור ויעברו למצב DOWN."
 }

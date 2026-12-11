@@ -1301,10 +1301,10 @@
     "Action Group ID": "アクショングループID",
     "Indigo URL": "インディゴURL",
     "Variable ID": "変数ID",
-    "Shared Response": "共有レスポンス",
-    "Source Monitor": "ソースモニター",
+    "sharedResponse": "共有レスポンス",
+    "sharedResponseSourceMonitor": "ソースモニター",
     "sharedResponseDescription": "このモニターは独自のリクエストを送信しません。選択した HTTP(s) モニターの各レスポンスを評価します。",
-    "noSharedSourceMonitor": "ソースとして使用する HTTP(s) モニターを先に作成してください。",
-    "sharedIntervalDescription": "監視間隔はソースモニターから引き継がれ、ソースモニターでのみ変更できます。",
-    "deleteSharedSourceWarning": "1 件のモニターがこのモニターをソースとして使用しており、DOWN になります。 | {count} 件のモニターがこのモニターをソースとして使用しており、DOWN になります。"
+    "sharedResponseNoSourceMonitor": "ソースとして使用する HTTP(s) モニターを先に作成してください。",
+    "sharedResponseIntervalDescription": "監視間隔はソースモニターから引き継がれ、ソースモニターでのみ変更できます。",
+    "sharedResponseDeleteSourceWarning": "1 件のモニターがこのモニターをソースとして使用しており、DOWN になります。 | {count} 件のモニターがこのモニターをソースとして使用しており、DOWN になります。"
 }

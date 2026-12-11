@@ -85,7 +85,7 @@
                                         <option value="grpc-keyword">gRPC(s) - {{ $t("Keyword") }}</option>
                                         <option value="json-query">HTTP(s) - {{ $t("Json Query") }}</option>
                                         <option value="json-query-shared">
-                                            HTTP(s) - {{ $t("Json Query") }} ({{ $t("Shared Response") }})
+                                            HTTP(s) - {{ $t("Json Query") }} ({{ $t("sharedResponse") }})
                                         </option>
                                         <option value="kafka-producer">Kafka Producer</option>
                                         <option value="mqtt">MQTT</option>
@@ -954,8 +954,9 @@
                                 </div>
                             </template>
 
+                            <!-- Source monitor of a shared JSON Query monitor -->
                             <div v-if="isSharedJsonQuery" class="my-3">
-                                <label for="sourceMonitor" class="form-label">{{ $t("Source Monitor") }}</label>
+                                <label for="sourceMonitor" class="form-label">{{ $t("sharedResponseSourceMonitor") }}</label>
                                 <select
                                     id="sourceMonitor"
                                     v-model.number="monitor.config.sourceMonitorId"
@@ -970,12 +971,12 @@
                                     {{ $t("sharedResponseDescription") }}
                                 </div>
                                 <div v-if="sharedSourceOptions.length === 0" class="form-text text-warning">
-                                    {{ $t("noSharedSourceMonitor") }}
+                                    {{ $t("sharedResponseNoSourceMonitor") }}
                                 </div>
                             </div>
 
                             <!-- Json Query -->
-                            <!-- For Json Query / SNMP -->
+                            <!-- For Json Query / SNMP / shared JSON Query -->
                             <div
                                 v-if="monitor.type === 'json-query' || monitor.type === 'snmp' || isSharedJsonQuery"
                                 class="my-3"
@@ -1624,7 +1625,7 @@
                                 </div>
 
                                 <div v-if="isSharedJsonQuery" class="form-text">
-                                    {{ $t("sharedIntervalDescription") }}
+                                    {{ $t("sharedResponseIntervalDescription") }}
                                 </div>
 
                                 <div v-if="monitor.interval < 20" class="form-text">
@@ -3772,6 +3773,7 @@ message HealthCheckResponse {
             this.init();
         },
 
+        // A shared JSON Query monitor runs on its source's cadence
         sharedSourceInterval(interval) {
             if (interval) {
                 this.monitor.interval = interval;
@@ -3931,6 +3933,7 @@ message HealthCheckResponse {
                 this.monitor.snmpVersion = "2c";
             }
 
+            // Preselect a source for a shared JSON Query monitor
             if (newType === "json-query-shared" && !this.monitor.config?.sourceMonitorId) {
                 this.monitor.config = { ...this.monitor.config };
                 this.monitor.config.sourceMonitorId = this.sharedSourceOptions[0]?.id;

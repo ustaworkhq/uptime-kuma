@@ -1618,10 +1618,10 @@
     "Variable ID": "Variabele ID",
     "Prometheus API": "Prometheus API",
     "apiDocumentation": "API documentatie",
-    "Shared Response": "Gedeeld antwoord",
-    "Source Monitor": "Bronmonitor",
+    "sharedResponse": "Gedeeld antwoord",
+    "sharedResponseSourceMonitor": "Bronmonitor",
     "sharedResponseDescription": "Deze monitor verstuurt zelf geen verzoek. Hij beoordeelt elk antwoord van de geselecteerde HTTP(s)-monitor.",
-    "noSharedSourceMonitor": "Maak eerst een HTTP(s)-monitor aan om als bron te gebruiken.",
-    "sharedIntervalDescription": "Het interval komt van de bronmonitor en kan alleen daar worden gewijzigd.",
-    "deleteSharedSourceWarning": "Eén monitor gebruikt deze monitor als bron en gaat naar DOWN. | {count} monitoren gebruiken deze monitor als bron en gaan naar DOWN."
+    "sharedResponseNoSourceMonitor": "Maak eerst een HTTP(s)-monitor aan om als bron te gebruiken.",
+    "sharedResponseIntervalDescription": "Het interval komt van de bronmonitor en kan alleen daar worden gewijzigd.",
+    "sharedResponseDeleteSourceWarning": "Eén monitor gebruikt deze monitor als bron en gaat naar DOWN. | {count} monitoren gebruiken deze monitor als bron en gaan naar DOWN."
 }

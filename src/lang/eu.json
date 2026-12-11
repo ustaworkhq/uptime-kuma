@@ -749,10 +749,10 @@
     "setupDatabaseMariaDB": "Konektatu kanpo MariaDB datu base batekin. Datu base konexioaren informazioa ezarri behar da.",
     "Json Query Expression": "Json Query espresioa",
     "ignoredTLSError": "TLS/SSL erroreei ezikusiarena eginda",
-    "Shared Response": "Erantzun partekatua",
-    "Source Monitor": "Iturburu-monitorizazioa",
+    "sharedResponse": "Erantzun partekatua",
+    "sharedResponseSourceMonitor": "Iturburu-monitorizazioa",
     "sharedResponseDescription": "Monitorizazio honek ez du bere eskaerarik bidaltzen. Hautatutako HTTP(s) monitorizazioaren erantzun guztiak ebaluatzen ditu.",
-    "noSharedSourceMonitor": "Sortu lehenik HTTP(s) monitorizazio bat iturburu gisa erabiltzeko.",
-    "sharedIntervalDescription": "Tartea iturburu-monitorizaziotik hartzen da eta han bakarrik alda daiteke.",
-    "deleteSharedSourceWarning": "Monitorizazio batek monitorizazio hau iturburu gisa erabiltzen du eta DOWN egoerara igaroko da. | {count} monitorizaziok monitorizazio hau iturburu gisa erabiltzen dute eta DOWN egoerara igaroko dira."
+    "sharedResponseNoSourceMonitor": "Sortu lehenik HTTP(s) monitorizazio bat iturburu gisa erabiltzeko.",
+    "sharedResponseIntervalDescription": "Tartea iturburu-monitorizaziotik hartzen da eta han bakarrik alda daiteke.",
+    "sharedResponseDeleteSourceWarning": "Monitorizazio batek monitorizazio hau iturburu gisa erabiltzen du eta DOWN egoerara igaroko da. | {count} monitorizaziok monitorizazio hau iturburu gisa erabiltzen dute eta DOWN egoerara igaroko dira."
 }

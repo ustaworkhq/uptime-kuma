@@ -500,10 +500,10 @@
     "Pin this incident": "Fixar este incidente",
     "now": "agora",
     "time ago": "Há {0}",
-    "Shared Response": "Resposta partilhada",
-    "Source Monitor": "Monitor de origem",
+    "sharedResponse": "Resposta partilhada",
+    "sharedResponseSourceMonitor": "Monitor de origem",
     "sharedResponseDescription": "Este monitor não envia nenhum pedido próprio. Avalia cada resposta do monitor HTTP(s) selecionado.",
-    "noSharedSourceMonitor": "Crie primeiro um monitor HTTP(s) para usar como origem.",
-    "sharedIntervalDescription": "O intervalo vem do monitor de origem e só pode ser alterado lá.",
-    "deleteSharedSourceWarning": "Um monitor usa este monitor como origem e passará a DOWN. | {count} monitores usam este monitor como origem e passarão a DOWN."
+    "sharedResponseNoSourceMonitor": "Crie primeiro um monitor HTTP(s) para usar como origem.",
+    "sharedResponseIntervalDescription": "O intervalo vem do monitor de origem e só pode ser alterado lá.",
+    "sharedResponseDeleteSourceWarning": "Um monitor usa este monitor como origem e passará a DOWN. | {count} monitores usam este monitor como origem e passarão a DOWN."
 }

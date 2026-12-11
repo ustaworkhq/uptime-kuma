@@ -1757,10 +1757,10 @@
     "kwtsmsRecipientDescription": "Um ou mais números em formato internacional, separados por vírgula (por exemplo, 965XXXXXXXX). Espaços e o sinal \"+\" ou \"00\" no início são removidos.",
     "kwtsmsTestMode": "Modo de teste",
     "kwtsmsTestModeDescription": "O kwtSMS aceita a mensagem, mas não a entrega. Use-o para verificar a configuração e, em seguida, desative-o.",
-    "Shared Response": "Resposta compartilhada",
-    "Source Monitor": "Monitoramento de origem",
+    "sharedResponse": "Resposta compartilhada",
+    "sharedResponseSourceMonitor": "Monitoramento de origem",
     "sharedResponseDescription": "Este monitoramento não envia nenhuma requisição própria. Ele avalia cada resposta do monitoramento HTTP(s) selecionado.",
-    "noSharedSourceMonitor": "Crie primeiro um monitoramento HTTP(s) para usar como origem.",
-    "sharedIntervalDescription": "O intervalo vem do monitoramento de origem e só pode ser alterado lá.",
-    "deleteSharedSourceWarning": "Um monitoramento usa este monitoramento como origem e ficará DOWN. | {count} monitoramentos usam este monitoramento como origem e ficarão DOWN."
+    "sharedResponseNoSourceMonitor": "Crie primeiro um monitoramento HTTP(s) para usar como origem.",
+    "sharedResponseIntervalDescription": "O intervalo vem do monitoramento de origem e só pode ser alterado lá.",
+    "sharedResponseDeleteSourceWarning": "Um monitoramento usa este monitoramento como origem e ficará DOWN. | {count} monitoramentos usam este monitoramento como origem e ficarão DOWN."
 }

@@ -1742,10 +1742,10 @@
     "kwtsmsRecipientDescription": "Ett eller flera nummer i internationellt format, separerade med kommatecken (till exempel 965XXXXXXXX). Mellanslag samt inledande + eller 00 tas bort.",
     "kwtsmsTestMode": "Testläge",
     "kwtsmsTestModeDescription": "kwtSMS tar emot meddelandet men levererar det inte. Använd funktionen för att kontrollera konfigurationen och stäng sedan av den.",
-    "Shared Response": "Delat svar",
-    "Source Monitor": "Källövervakare",
+    "sharedResponse": "Delat svar",
+    "sharedResponseSourceMonitor": "Källövervakare",
     "sharedResponseDescription": "Den här övervakaren skickar ingen egen förfrågan. Den utvärderar varje svar från den valda HTTP(s)-övervakaren.",
-    "noSharedSourceMonitor": "Skapa först en HTTP(s)-övervakare att använda som källa.",
-    "sharedIntervalDescription": "Intervallet kommer från källövervakaren och kan bara ändras där.",
-    "deleteSharedSourceWarning": "En övervakare använder den här övervakaren som källa och kommer att gå till DOWN. | {count} övervakare använder den här övervakaren som källa och kommer att gå till DOWN."
+    "sharedResponseNoSourceMonitor": "Skapa först en HTTP(s)-övervakare att använda som källa.",
+    "sharedResponseIntervalDescription": "Intervallet kommer från källövervakaren och kan bara ändras där.",
+    "sharedResponseDeleteSourceWarning": "En övervakare använder den här övervakaren som källa och kommer att gå till DOWN. | {count} övervakare använder den här övervakaren som källa och kommer att gå till DOWN."
 }

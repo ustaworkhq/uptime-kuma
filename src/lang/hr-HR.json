@@ -1717,10 +1717,10 @@
     "sshPassphraseHelpText": "Neobvezno. Potrebno samo ako je privatni ključ šifriran pristupnom frazom.",
     "optional": "neobvezno",
     "openwaSession": "Sjednica",
-    "Shared Response": "Dijeljeni odgovor",
-    "Source Monitor": "Izvorni monitor",
+    "sharedResponse": "Dijeljeni odgovor",
+    "sharedResponseSourceMonitor": "Izvorni monitor",
     "sharedResponseDescription": "Ovaj monitor ne šalje vlastiti zahtjev. Procjenjuje svaki odgovor odabranog HTTP(s) monitora.",
-    "noSharedSourceMonitor": "Najprije stvorite HTTP(s) monitor koji će služiti kao izvor.",
-    "sharedIntervalDescription": "Interval provjere preuzima se iz izvornog monitora i može se promijeniti samo ondje.",
-    "deleteSharedSourceWarning": "Jedan monitor koristi ovaj monitor kao izvor i prijeći će u stanje DOWN. | Broj monitora koji koriste ovaj monitor kao izvor i prijeći će u stanje DOWN: {count}."
+    "sharedResponseNoSourceMonitor": "Najprije stvorite HTTP(s) monitor koji će služiti kao izvor.",
+    "sharedResponseIntervalDescription": "Interval provjere preuzima se iz izvornog monitora i može se promijeniti samo ondje.",
+    "sharedResponseDeleteSourceWarning": "Jedan monitor koristi ovaj monitor kao izvor i prijeći će u stanje DOWN. | Broj monitora koji koriste ovaj monitor kao izvor i prijeći će u stanje DOWN: {count}."
 }

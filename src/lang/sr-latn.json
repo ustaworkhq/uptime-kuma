@@ -179,10 +179,10 @@
     "webhookAdditionalHeadersTitle": "Dodatna zaglavlja",
     "records": "izveštaji",
     "Maintenance": "Održavanje",
-    "Shared Response": "Deljeni odgovor",
-    "Source Monitor": "Izvorni monitor",
+    "sharedResponse": "Deljeni odgovor",
+    "sharedResponseSourceMonitor": "Izvorni monitor",
     "sharedResponseDescription": "Ovaj monitor ne šalje sopstveni zahtev. On procenjuje svaki odgovor izabranog HTTP(s) monitora.",
-    "noSharedSourceMonitor": "Prvo napravite HTTP(s) monitor koji će služiti kao izvor.",
-    "sharedIntervalDescription": "Interval se preuzima iz izvornog monitora i može se promeniti samo tamo.",
-    "deleteSharedSourceWarning": "Jedan monitor koristi ovaj monitor kao izvor i preći će u stanje DOWN. | Broj monitora koji koriste ovaj monitor kao izvor i preći će u stanje DOWN: {count}."
+    "sharedResponseNoSourceMonitor": "Prvo napravite HTTP(s) monitor koji će služiti kao izvor.",
+    "sharedResponseIntervalDescription": "Interval se preuzima iz izvornog monitora i može se promeniti samo tamo.",
+    "sharedResponseDeleteSourceWarning": "Jedan monitor koristi ovaj monitor kao izvor i preći će u stanje DOWN. | Broj monitora koji koriste ovaj monitor kao izvor i preći će u stanje DOWN: {count}."
 }

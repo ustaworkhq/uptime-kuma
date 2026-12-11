@@ -1550,10 +1550,10 @@
     "360messengerWayToGetUrlAndToken": "Du kan få 360messenger API-nøkkelen din fra {0}.",
     "360messengerErrorNoGroups": "Ingen WhatsApp grupper ble funnet for denne kontoen.",
     "360messengerErrorApi": "Kan ikke laste inn WhatsApp gruppelisten (Feil {statusCode}: {message}).",
-    "Shared Response": "Delt svar",
-    "Source Monitor": "Kildemonitor",
+    "sharedResponse": "Delt svar",
+    "sharedResponseSourceMonitor": "Kildemonitor",
     "sharedResponseDescription": "Denne monitoren sender ingen egen forespørsel. Den vurderer hvert svar fra den valgte HTTP(s)-monitoren.",
-    "noSharedSourceMonitor": "Opprett først en HTTP(s)-monitor som kan brukes som kilde.",
-    "sharedIntervalDescription": "Intervallet hentes fra kildemonitoren og kan bare endres der.",
-    "deleteSharedSourceWarning": "Én monitor bruker denne monitoren som kilde og vil gå til DOWN. | {count} monitorer bruker denne monitoren som kilde og vil gå til DOWN."
+    "sharedResponseNoSourceMonitor": "Opprett først en HTTP(s)-monitor som kan brukes som kilde.",
+    "sharedResponseIntervalDescription": "Intervallet hentes fra kildemonitoren og kan bare endres der.",
+    "sharedResponseDeleteSourceWarning": "Én monitor bruker denne monitoren som kilde og vil gå til DOWN. | {count} monitorer bruker denne monitoren som kilde og vil gå til DOWN."
 }

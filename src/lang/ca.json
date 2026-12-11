@@ -1707,10 +1707,10 @@
     "kwtsmsRecipientDescription": "Un o més números en format internacional, separats per comes (per exemple, 965XXXXXXXX). S'eliminen els espais i els prefixos inicials + o 00.",
     "kwtsmsTestMode": "Mode de prova",
     "kwtsmsTestModeDescription": "kwtSMS accepta el missatge, però no l'entrega. Utilitzeu-lo per comprovar la configuració i, després, desactiva-lo.",
-    "Shared Response": "Resposta compartida",
-    "Source Monitor": "Monitor d'origen",
+    "sharedResponse": "Resposta compartida",
+    "sharedResponseSourceMonitor": "Monitor d'origen",
     "sharedResponseDescription": "Aquest monitor no envia cap petició pròpia. Avalua cada resposta del monitor HTTP(s) seleccionat.",
-    "noSharedSourceMonitor": "Primer creeu un monitor HTTP(s) per utilitzar-lo com a origen.",
-    "sharedIntervalDescription": "L'interval prové del monitor d'origen i només es pot canviar allà.",
-    "deleteSharedSourceWarning": "Un monitor utilitza aquest monitor com a origen i passarà a DOWN. | {count} monitors utilitzen aquest monitor com a origen i passaran a DOWN."
+    "sharedResponseNoSourceMonitor": "Primer creeu un monitor HTTP(s) per utilitzar-lo com a origen.",
+    "sharedResponseIntervalDescription": "L'interval prové del monitor d'origen i només es pot canviar allà.",
+    "sharedResponseDeleteSourceWarning": "Un monitor utilitza aquest monitor com a origen i passarà a DOWN. | {count} monitors utilitzen aquest monitor com a origen i passaran a DOWN."
 }

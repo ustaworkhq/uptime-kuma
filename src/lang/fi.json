@@ -1214,10 +1214,10 @@
     "mqttWebsocketPathExplanation": "WebSocket-polku MQTT:n WebSocket-yhteyksille (esim. /mqtt)",
     "mqttWebsocketPathInvalid": "Käytä kelvollista WebSocket-polun muotoa",
     "invalidHostnameOrIP": "Virheellinen isäntänimi tai IP-osoite. Isäntänimen on oltava kelvollinen FQDN-nimi. Jokerimerkkejä ei voi käyttää. Nimi voi sisältää alaviivan tai päättyä pisteeseen.",
-    "Shared Response": "Jaettu vastaus",
-    "Source Monitor": "Lähdeseurain",
+    "sharedResponse": "Jaettu vastaus",
+    "sharedResponseSourceMonitor": "Lähdeseurain",
     "sharedResponseDescription": "Tämä seurain ei lähetä omaa pyyntöä. Se arvioi valitun HTTP(s)-seuraimen jokaisen vastauksen.",
-    "noSharedSourceMonitor": "Luo ensin HTTP(s)-seurain, jota käytetään lähteenä.",
-    "sharedIntervalDescription": "Aikaväli tulee lähdeseuraimelta, ja sitä voi muuttaa vain siellä.",
-    "deleteSharedSourceWarning": "Yksi seurain käyttää tätä seurainta lähteenään ja siirtyy tilaan DOWN. | {count} seurainta käyttää tätä seurainta lähteenään ja siirtyy tilaan DOWN."
+    "sharedResponseNoSourceMonitor": "Luo ensin HTTP(s)-seurain, jota käytetään lähteenä.",
+    "sharedResponseIntervalDescription": "Aikaväli tulee lähdeseuraimelta, ja sitä voi muuttaa vain siellä.",
+    "sharedResponseDeleteSourceWarning": "Yksi seurain käyttää tätä seurainta lähteenään ja siirtyy tilaan DOWN. | {count} seurainta käyttää tätä seurainta lähteenään ja siirtyy tilaan DOWN."
 }

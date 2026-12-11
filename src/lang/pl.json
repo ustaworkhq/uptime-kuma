@@ -1534,10 +1534,10 @@
     "Action Group ID": "ID Grupy akcji",
     "indigoActionGroupIdHelptext": "Zostanie wykonane po zaktualizowaniu zmiennej. Ustaw zmienną, grupę akcji lub oba. Skopiuj ID z Indigo klikając prawym przyciskiem myszy → Kopiuj ID.",
     "Go to Extensions → Apps Script": "Idź do Rozszerzenia → Skrypty aplikacji",
-    "Shared Response": "Współdzielona odpowiedź",
-    "Source Monitor": "Monitor źródłowy",
+    "sharedResponse": "Współdzielona odpowiedź",
+    "sharedResponseSourceMonitor": "Monitor źródłowy",
     "sharedResponseDescription": "Ten monitor nie wysyła własnego żądania. Ocenia każdą odpowiedź wybranego monitora HTTP(s).",
-    "noSharedSourceMonitor": "Najpierw utwórz monitor HTTP(s), który posłuży jako źródło.",
-    "sharedIntervalDescription": "Częstotliwość jest pobierana z monitora źródłowego i można ją zmienić tylko tam.",
-    "deleteSharedSourceWarning": "Jeden monitor używa tego monitora jako źródła i przejdzie w stan DOWN. | Liczba monitorów, które używają tego monitora jako źródła i przejdą w stan DOWN: {count}."
+    "sharedResponseNoSourceMonitor": "Najpierw utwórz monitor HTTP(s), który posłuży jako źródło.",
+    "sharedResponseIntervalDescription": "Częstotliwość jest pobierana z monitora źródłowego i można ją zmienić tylko tam.",
+    "sharedResponseDeleteSourceWarning": "Jeden monitor używa tego monitora jako źródła i przejdzie w stan DOWN. | Liczba monitorów, które używają tego monitora jako źródła i przejdą w stan DOWN: {count}."
 }

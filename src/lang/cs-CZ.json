@@ -1738,10 +1738,10 @@
     "trigvDefaultChannel": "obecný",
     "trigvChannelHelp": "Zadejte slug svého kanálu (maximálně 120 znaků). Pokud pole ponecháte prázdné, použije se výchozí název.",
     "trigvApiKeyDocs": "Dokumentace k API klíči Trigv",
-    "Shared Response": "Sdílená odpověď",
-    "Source Monitor": "Zdrojový dohled",
+    "sharedResponse": "Sdílená odpověď",
+    "sharedResponseSourceMonitor": "Zdrojový dohled",
     "sharedResponseDescription": "Tento dohled neodesílá vlastní požadavek. Vyhodnocuje každou odpověď vybraného HTTP(s) dohledu.",
-    "noSharedSourceMonitor": "Nejprve vytvořte HTTP(s) dohled, který bude sloužit jako zdroj.",
-    "sharedIntervalDescription": "Interval se přebírá ze zdrojového dohledu a lze jej změnit pouze tam.",
-    "deleteSharedSourceWarning": "Jeden dohled používá tento dohled jako zdroj a přejde do stavu DOWN. | Tento dohled používá jako zdroj více dohledů ({count}) a přejdou do stavu DOWN."
+    "sharedResponseNoSourceMonitor": "Nejprve vytvořte HTTP(s) dohled, který bude sloužit jako zdroj.",
+    "sharedResponseIntervalDescription": "Interval se přebírá ze zdrojového dohledu a lze jej změnit pouze tam.",
+    "sharedResponseDeleteSourceWarning": "Jeden dohled používá tento dohled jako zdroj a přejde do stavu DOWN. | Tento dohled používá jako zdroj více dohledů ({count}) a přejdou do stavu DOWN."
 }

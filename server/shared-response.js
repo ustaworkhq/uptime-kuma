@@ -20,6 +20,15 @@ const watchdog = {
 };
 
 /**
+ * Most source cycles a dependent keeps waiting while its current beat runs.
+ * Only a dependent whose beats stall for this many source intervals drops cycles.
+ * Exposed so tests can shorten it.
+ */
+const cycleQueue = {
+    maxLength: 50,
+};
+
+/**
  * Source monitor ID → (dependent monitor ID → handler)
  * @type {Map<number, Map<number, Function>>}
  */
@@ -115,6 +124,25 @@ function dispatch(sourceId, result) {
             });
     }
     return subs.size;
+}
+
+/**
+ * Add a cycle to a dependent's waiting cycles. When the queue is full, the oldest
+ * waiting cycle is dropped with a warning, so a stalled dependent cannot grow without limit.
+ * @param {object[]} queue Waiting cycles of one dependent, oldest first
+ * @param {object} cycle Cycle handed over by dispatch()
+ * @param {string} monitorName Dependent name, for the warning
+ * @returns {void}
+ */
+function enqueueCycle(queue, cycle, monitorName) {
+    queue.push(cycle);
+    while (queue.length > cycleQueue.maxLength) {
+        const dropped = queue.shift();
+        log.warn(
+            "shared-response",
+            `[${monitorName}] More than ${cycleQueue.maxLength} source cycles are waiting; skipped cycle #${dropped.cycleId}`
+        );
+    }
 }
 
 /**
@@ -241,6 +269,7 @@ async function evaluateSharedCycle(monitor, bean, cycle, evaluateJsonQuery) {
 
     bean.ping = cycle.ping;
 
+    // Parse the raw text ourselves: evaluateJsonQuery silently falls back to a string for invalid JSON
     let body = cycle.rawBody;
     if (typeof body !== "string") {
         if (cycle.data !== null && typeof cycle.data === "object" && !Buffer.isBuffer(cycle.data)) {
@@ -277,10 +306,12 @@ module.exports = {
     SOURCE_TYPES,
     SharedSourceError,
     watchdog,
+    cycleQueue,
     subscribe,
     unsubscribe,
     subscriberCount,
     dispatch,
+    enqueueCycle,
     errorKindOf,
     watchdogMs,
     validateSharedSource,

@@ -1164,10 +1164,10 @@
     "Clear All Events": "Összes esemény törlése",
     "clearAllEventsMsg": "Biztosan törölni szeretné az összes eseményt?",
     "SpugPush Template Code": "Sablon kód",
-    "Shared Response": "Megosztott válasz",
-    "Source Monitor": "Forrás monitor",
+    "sharedResponse": "Megosztott válasz",
+    "sharedResponseSourceMonitor": "Forrás monitor",
     "sharedResponseDescription": "Ez a monitor nem küld saját kérést. A kiválasztott HTTP(s) monitor minden válaszát kiértékeli.",
-    "noSharedSourceMonitor": "Először hozzon létre egy HTTP(s) monitort, amely forrásként szolgál.",
-    "sharedIntervalDescription": "Az időköz a forrás monitortól származik, és csak ott módosítható.",
-    "deleteSharedSourceWarning": "Egy monitor ezt a monitort használja forrásként, és DOWN állapotba kerül. | {count} monitor ezt a monitort használja forrásként, és DOWN állapotba kerül."
+    "sharedResponseNoSourceMonitor": "Először hozzon létre egy HTTP(s) monitort, amely forrásként szolgál.",
+    "sharedResponseIntervalDescription": "Az időköz a forrás monitortól származik, és csak ott módosítható.",
+    "sharedResponseDeleteSourceWarning": "Egy monitor ezt a monitort használja forrásként, és DOWN állapotba kerül. | {count} monitor ezt a monitort használja forrásként, és DOWN állapotba kerül."
 }

@@ -1790,10 +1790,10 @@
     "kwtsmsTestMode": "Mode de test",
     "kwtsmsTestModeDescription": "kwtSMS accepte le message mais ne le transmet pas. Utilisez-le pour vérifier la configuration, puis désactivez-le.",
     "Legacy API Keys": "Clés API héritées",
-    "Shared Response": "Réponse partagée",
-    "Source Monitor": "Sonde source",
+    "sharedResponse": "Réponse partagée",
+    "sharedResponseSourceMonitor": "Sonde source",
     "sharedResponseDescription": "Cette sonde n'envoie aucune requête elle-même. Elle évalue chaque réponse de la sonde HTTP(s) sélectionnée.",
-    "noSharedSourceMonitor": "Créez d'abord une sonde HTTP(s) à utiliser comme source.",
-    "sharedIntervalDescription": "L'intervalle provient de la sonde source et ne peut être modifié que sur celle-ci.",
-    "deleteSharedSourceWarning": "Une sonde utilise cette sonde comme source et passera à DOWN. | {count} sondes utilisent cette sonde comme source et passeront à DOWN."
+    "sharedResponseNoSourceMonitor": "Créez d'abord une sonde HTTP(s) à utiliser comme source.",
+    "sharedResponseIntervalDescription": "L'intervalle provient de la sonde source et ne peut être modifié que sur celle-ci.",
+    "sharedResponseDeleteSourceWarning": "Une sonde utilise cette sonde comme source et passera à DOWN. | {count} sondes utilisent cette sonde comme source et passeront à DOWN."
 }

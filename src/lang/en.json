@@ -1668,10 +1668,10 @@
     "kwtsmsRecipientDescription": "One or more numbers in international format, separated by a comma (for example 965XXXXXXXX). Spaces and a leading + or 00 are removed.",
     "kwtsmsTestMode": "Test mode",
     "kwtsmsTestModeDescription": "kwtSMS accepts the message but does not deliver it. Use it to check the setup, then turn it off.",
-    "Shared Response": "Shared Response",
-    "Source Monitor": "Source Monitor",
+    "sharedResponse": "Shared Response",
+    "sharedResponseSourceMonitor": "Source Monitor",
     "sharedResponseDescription": "This monitor sends no request of its own. It evaluates every response of the selected HTTP(s) monitor.",
-    "noSharedSourceMonitor": "Create an HTTP(s) monitor first to use as the source.",
-    "sharedIntervalDescription": "The interval comes from the source monitor and can only be changed there.",
-    "deleteSharedSourceWarning": "One monitor uses this monitor as its source and will go DOWN. | {count} monitors use this monitor as their source and will go DOWN."
+    "sharedResponseNoSourceMonitor": "Create an HTTP(s) monitor first to use as the source.",
+    "sharedResponseIntervalDescription": "The interval comes from the source monitor and can only be changed there.",
+    "sharedResponseDeleteSourceWarning": "One monitor uses this monitor as its source and will go DOWN. | {count} monitors use this monitor as their source and will go DOWN."
 }
