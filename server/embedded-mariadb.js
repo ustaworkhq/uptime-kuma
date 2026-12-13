@@ -1,7 +1,6 @@
 const { log } = require("../src/util");
 const childProcess = require("child_process");
 const fs = require("fs");
-const mysql = require("mysql2");
 const mysqlPromise = require("mysql2/promise");
 
 /**
@@ -176,7 +175,7 @@ class EmbeddedMariaDB {
      * Stop the embedded MariaDB child process cleanly and wait for it to exit.
      * Uses SIGTERM (which mariadbd handles for normal shutdown, unlike SIGINT which mariadbd blocks/ignores)
      * and bounds the wait with a timeout before escalating to SIGKILL.
-     * @param {number} [timeoutMs] Maximum milliseconds to wait for graceful exit before escalating to SIGKILL
+     * @param {number} timeoutMs Maximum milliseconds to wait for graceful exit before escalating to SIGKILL
      * @returns {Promise<void>} Resolves once the child process has exited or the timeout has elapsed
      */
     stop(timeoutMs = 20000) {
@@ -326,13 +325,17 @@ class EmbeddedMariaDB {
      * @returns {Promise<void>}
      */
     async initDBAfterStarted() {
-        const connection = mysql.createConnection({
+        const connection = await mysqlPromise.createConnection({
             socketPath: this.socketPath,
             user: this.username,
         });
 
-        let result = await connection.execute("CREATE DATABASE IF NOT EXISTS `kuma`");
-        log.debug("mariadb", "CREATE DATABASE: " + JSON.stringify(result));
+        try {
+            let result = await connection.execute("CREATE DATABASE IF NOT EXISTS `kuma`");
+            log.debug("mariadb", "CREATE DATABASE: " + JSON.stringify(result));
+        } finally {
+            await connection.end();
+        }
 
         log.info("mariadb", "Embedded MariaDB is ready for connections");
         this.started = true;
