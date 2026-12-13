@@ -175,10 +175,12 @@ class EmbeddedMariaDB {
      * Stop the embedded MariaDB child process cleanly and wait for it to exit.
      * Uses SIGTERM (which mariadbd handles for normal shutdown, unlike SIGINT which mariadbd blocks/ignores)
      * and bounds the wait with a timeout before escalating to SIGKILL.
+     * Rejects if signal delivery fails or the child still has not closed after SIGKILL escalation.
      * @param {number} timeoutMs Maximum milliseconds to wait for graceful exit before escalating to SIGKILL
-     * @returns {Promise<void>} Resolves once the child process has exited or the timeout has elapsed
+     * @param {number} killGraceMs Maximum milliseconds to wait for child close after SIGKILL before reporting failure
+     * @returns {Promise<void>} Resolves once the child process has exited
      */
-    stop(timeoutMs = 20000) {
+    stop(timeoutMs = 20000, killGraceMs = 5000) {
         this.stopping = true;
         this.started = false;
 
@@ -198,52 +200,102 @@ class EmbeddedMariaDB {
             return Promise.resolve();
         }
 
-        this.stopPromise = new Promise((resolve) => {
+        this.stopPromise = new Promise((resolve, reject) => {
             let finished = false;
             let timer = null;
+            let killTimer = null;
 
-            const finalize = () => {
-                if (finished) {
-                    return;
-                }
-                finished = true;
+            const cleanup = () => {
                 if (timer) {
                     clearTimeout(timer);
                     timer = null;
                 }
+                if (killTimer) {
+                    clearTimeout(killTimer);
+                    killTimer = null;
+                }
                 child.removeListener("close", onClose);
                 child.removeListener("error", onError);
+                this.stopPromise = null;
+            };
+
+            const finalizeSuccess = () => {
+                if (finished) {
+                    return;
+                }
+                finished = true;
+                cleanup();
                 if (this.childProcess === child) {
                     this.childProcess = null;
                 }
                 this.running = false;
-                this.stopPromise = null;
                 resolve();
             };
 
+            const finalizeFailure = (error) => {
+                if (finished) {
+                    return;
+                }
+                finished = true;
+                cleanup();
+                if (child.exitCode !== null || child.signalCode !== null) {
+                    if (this.childProcess === child) {
+                        this.childProcess = null;
+                    }
+                    this.running = false;
+                }
+                reject(error);
+            };
+
             const onClose = () => {
-                finalize();
+                finalizeSuccess();
             };
 
             const onError = (err) => {
                 log.error("mariadb", "Error while stopping Embedded MariaDB: " + err);
-                finalize();
+                if (child.exitCode !== null || child.signalCode !== null) {
+                    finalizeSuccess();
+                    return;
+                }
+                finalizeFailure(
+                    err instanceof Error ? err : new Error("Error while stopping Embedded MariaDB: " + err)
+                );
             };
 
             child.once("close", onClose);
             child.once("error", onError);
 
             timer = setTimeout(() => {
+                timer = null;
                 log.warn(
                     "mariadb",
                     `Embedded MariaDB did not exit within ${timeoutMs}ms after SIGTERM; sending SIGKILL`
                 );
+                let killed = false;
                 try {
-                    child.kill("SIGKILL");
+                    killed = child.kill("SIGKILL");
                 } catch (err) {
-                    log.debug("mariadb", "Failed to send SIGKILL to Embedded MariaDB: " + err.message);
+                    log.error("mariadb", "Failed to send SIGKILL to Embedded MariaDB: " + err.message);
+                    finalizeFailure(new Error("Failed to send SIGKILL to Embedded MariaDB: " + err.message));
+                    return;
                 }
-                finalize();
+
+                if (!killed) {
+                    const err = new Error("SIGKILL could not be delivered to Embedded MariaDB child process");
+                    log.error("mariadb", err.message);
+                    finalizeFailure(err);
+                    return;
+                }
+
+                killTimer = setTimeout(() => {
+                    const err = new Error(`Embedded MariaDB did not exit within ${killGraceMs}ms after SIGKILL`);
+                    log.error("mariadb", err.message);
+                    finalizeFailure(err);
+                }, killGraceMs);
+
+                if (typeof killTimer.unref === "function") {
+                    killTimer.unref();
+                }
             }, timeoutMs);
 
             if (typeof timer.unref === "function") {
@@ -254,12 +306,13 @@ class EmbeddedMariaDB {
             try {
                 const sent = child.kill("SIGTERM");
                 if (!sent) {
-                    log.warn("mariadb", "SIGTERM could not be delivered to Embedded MariaDB child process");
-                    finalize();
+                    const err = new Error("SIGTERM could not be delivered to Embedded MariaDB child process");
+                    log.error("mariadb", err.message);
+                    finalizeFailure(err);
                 }
             } catch (err) {
-                log.debug("mariadb", "Failed to send SIGTERM to Embedded MariaDB: " + err.message);
-                finalize();
+                log.error("mariadb", "Failed to send SIGTERM to Embedded MariaDB: " + err.message);
+                finalizeFailure(new Error("Failed to send SIGTERM to Embedded MariaDB: " + err.message));
             }
         });
 
